@@ -27,13 +27,21 @@ flowchart TD
     P --> T
     T --> U[Observed positives, historical catalogs, and ranking cohorts]
     U --> V[Train-only sampled unknown contrasts and bounded training batches]
+    P --> W[SQL positive popularity and cutoff-bound inference profiles]
+    V --> X[Logistic matrix factorization on fixed supervised pairs]
+    T --> Y[Pre-2020 positive sparse matrix and restricted-reference item cosine]
+    W --> Z[Exhaustive batched scoring and tested binary ranking metrics]
+    X --> Z
+    Y --> Z
+    Z --> AA[Validation-only selection and frozen checkpoint hashes]
+    AA --> AB[One frozen test evaluation and aggregate comparison reports]
 ```
 
 The two databases share one Docker PostgreSQL service and persistent named
 volume. PostgreSQL owns relational storage, integrity constraints, indexing, and
 the SQL validation summary. Python handles streaming files and value digests;
-SQL also owns the quality checks and validated views, and will own the later
-split and feature pipelines.
+SQL also owns quality checks, validated views, chronological datasets,
+feature computation, and historical baseline summaries.
 
 The COPY/INSERT benchmark is a separate ordinary table created and removed in
 `movielens`; it does not mutate the real ratings. The full loader uses its own
@@ -57,5 +65,13 @@ sets use history only; outcome-conditioned ranking users and exclusions are
 reported explicitly. Only initial training data feeds the sampler and training
 batch helper. No dense evaluation user/catalog matrix is stored.
 
-Models, ranking metric execution, and an API remain planned. No model performance
-or full production-scale serving is claimed.
+Popularity, restricted-reference item cosine, and logistic matrix factorization
+are implemented with executed validation/test comparisons. Python uses bounded
+sparse exports, CPU fitting, and 64-user exhaustive scoring batches; raw source
+and snapshot tables stay unchanged. Checkpoints/per-user outputs are ignored
+local artifacts, while aggregate reports/configurations are versioned. Learned
+weights and similarities stay frozen for test; only declared history inputs
+refresh. The test has been used and cannot become a new tuning set.
+
+The neural two-tower and an API remain planned. Offline baseline results do not
+establish online impact or production-scale serving.

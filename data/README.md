@@ -123,5 +123,9 @@ All raw/clean observations and the development sample remain unchanged.
 The protocol ranks observed future ratings >=4.0, with five prior ratings per
 primary user and a historically observed-item catalog. Training unknown contrasts
 are not dislikes. Full source/coverage counts and cold-start exclusions are in
-[the actual dataset results](../experiments/datasets/README.md). No ranked model
-output or metric result has been generated.
+[the actual dataset results](../experiments/datasets/README.md).
+
+Milestone 6 now fits/evaluates baselines using read-only SQL exports from these
+snapshots. Aggregate results are in `experiments/baselines/`; fitted arrays and
+per-user records remain under ignored `artifacts/baselines/`. No database tables,
+raw CSVs, `clean` views, or dataset definitions are modified by baseline runs.

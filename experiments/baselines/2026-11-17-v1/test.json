@@ -1,0 +1,213 @@
+{
+  "status": "completed",
+  "phase": "test",
+  "configuration": {
+    "experiment_id": "baselines_v1",
+    "dataset_schema": "datasets_calendar_v1",
+    "seed": 42,
+    "ks": [
+      10,
+      20
+    ],
+    "evaluation_batch_size": 64,
+    "torch_threads": 4,
+    "bootstrap_replicates": 1000,
+    "selection_metric": "ndcg@20",
+    "selection_tiebreak": "recall@20 then model_id ascending",
+    "reference_items": 256,
+    "cosine_neighbors": [
+      10,
+      40
+    ],
+    "cosine_weights": [
+      0.5,
+      0.9
+    ],
+    "mf_dimensions": [
+      16,
+      32
+    ],
+    "mf_epochs": 3,
+    "mf_batch_size": 8192,
+    "mf_learning_rate": 0.005,
+    "mf_weight_decay": 1e-05,
+    "mf_weight": 0.8,
+    "popularity": "pre-cutoff observed rating >= protocol threshold; log1p count / max log1p count",
+    "scope": "Seven predeclared validation configurations; one selected per family before any test scores. CPU only; no neural tower or API."
+  },
+  "results": [
+    {
+      "specification": {
+        "family": "item_cosine",
+        "model_id": "cosine_n40_w0.9",
+        "neighbors": 40,
+        "weight": 0.9
+      },
+      "metrics": {
+        "10": {
+          "recall": 0.04481207385261945,
+          "precision": 0.07420256494574154,
+          "ndcg": 0.09065319089434738,
+          "hit_rate": 0.3515291022689905
+        },
+        "20": {
+          "recall": 0.07299911988387986,
+          "precision": 0.06329332456428806,
+          "ndcg": 0.09066373010849064,
+          "hit_rate": 0.4487010851693522
+        }
+      },
+      "users": 6082,
+      "positive_labels": 126540,
+      "catalog_movies": 66750,
+      "exhaustive_candidate_scores": 402862169,
+      "input_sha256": "9f51079de27564b39d2fec85864f0378143650507ccc6452b5ea062c856394e0",
+      "coverage": {
+        "reference_positive_history_events": 340552,
+        "positive_history_events": 1335163,
+        "reference_history_fraction": 0.2550639884418607,
+        "users_without_reference_positives": 26,
+        "nonzero_cf_candidate_scores": 228772198,
+        "candidate_scores": 402862169,
+        "catalog_items_absent_from_fitted_similarity": 6798
+      },
+      "evaluation_seconds": 9.247655749997648,
+      "maximum_score_batch_shape": [
+        64,
+        66750
+      ]
+    },
+    {
+      "specification": {
+        "family": "matrix_factorization",
+        "model_id": "mf_d16",
+        "dimensions": 16,
+        "weight": 0.8
+      },
+      "metrics": {
+        "10": {
+          "recall": 0.03174490601094193,
+          "precision": 0.05263071358105886,
+          "ndcg": 0.061873713097068087,
+          "hit_rate": 0.29102268990463664
+        },
+        "20": {
+          "recall": 0.05400978505005286,
+          "precision": 0.04648964156527458,
+          "ndcg": 0.06400373767681918,
+          "hit_rate": 0.39279842157185135
+        }
+      },
+      "users": 6082,
+      "positive_labels": 126540,
+      "catalog_movies": 66750,
+      "exhaustive_candidate_scores": 402862169,
+      "input_sha256": "9f51079de27564b39d2fec85864f0378143650507ccc6452b5ea062c856394e0",
+      "coverage": {
+        "unknown_users": 3650,
+        "users": 6082,
+        "unknown_catalog_items": 14173,
+        "catalog_items": 66750,
+        "truth_pairs_with_known_user_and_item": 31107,
+        "truth_pairs": 126540,
+        "truth_pairs_with_known_user_and_positive_supported_item": 28514
+      },
+      "evaluation_seconds": 5.228671207994921,
+      "maximum_score_batch_shape": [
+        64,
+        66750
+      ]
+    },
+    {
+      "specification": {
+        "family": "popularity",
+        "model_id": "popularity_positive_count"
+      },
+      "metrics": {
+        "10": {
+          "recall": 0.02810201144650854,
+          "precision": 0.050772772114436045,
+          "ndcg": 0.06042575177092595,
+          "hit_rate": 0.2686616244656363
+        },
+        "20": {
+          "recall": 0.04810555528247811,
+          "precision": 0.04376849720486682,
+          "ndcg": 0.06083232308330795,
+          "hit_rate": 0.3523512002630714
+        }
+      },
+      "users": 6082,
+      "positive_labels": 126540,
+      "catalog_movies": 66750,
+      "exhaustive_candidate_scores": 402862169,
+      "input_sha256": "9f51079de27564b39d2fec85864f0378143650507ccc6452b5ea062c856394e0",
+      "coverage": {},
+      "evaluation_seconds": 3.133723792001547,
+      "maximum_score_batch_shape": [
+        64,
+        66750
+      ]
+    }
+  ],
+  "selection_sha256": "e4de58e7f9790b330e3a1be1ed3249a6ea51ded765628c4720da28d07f12bded",
+  "selection_frozen_at_utc": "2026-11-18T05:21:09.564858+00:00",
+  "test_truth_loaded_at_utc": "2026-11-18T05:22:24.046219+00:00",
+  "completed_at_utc": "2026-11-18T05:22:42.032811+00:00",
+  "seconds": 23.425967582996236,
+  "learned_artifacts_unchanged": true,
+  "code_sha256": {
+    "src/models/baselines.py": "f91c6dfdca7186dc4c00a583614f7b495ea39e74a0cb921f13aa47265385f7e2",
+    "src/evaluation/run_baselines.py": "32db682ffd8993261453d60602e080363daa744a9a310c2c5570b411a5bc2345",
+    "src/evaluation/metrics.py": "9190106aaaac609a8fb4d568c296a4280a03f9b9217fe32249cbc705be41a35d",
+    "configs/temporal_protocol.json": "9314debeefd139a30c8b2939998f570a662f114b7e8160cb0c58c0c5d72af396",
+    "sql/evaluation/001_catalog.sql": "360f4912d9662dcfd952950ee3b09da57b676d6d1492eec1a07c5cc3f7f90de5",
+    "sql/evaluation/002_cohort_history.sql": "4136af11c0467201e39717b849a2c9d33b6f9148fdbb0bbf286e94c5f0159d8d",
+    "sql/evaluation/003_training_positives.sql": "79b00ec09cedf57a4c65ce38e4c8e1a9a0a6e15b4401babb3b61cce2c7210912",
+    "sql/evaluation/004_training_pairs.sql": "8600c55a8326200a66cccd7d65a6f5c3c958c9b0eb1fdf05c5fa7d66667cdb76",
+    "sql/evaluation/005_ground_truth.sql": "7fe0f625772cae57f1fa490b48e506e3d39cc62003ea327b55cdeb82550210fe"
+  },
+  "paired_user_bootstrap": {
+    "versus": "popularity",
+    "k": 20,
+    "unit": "paired user",
+    "replicates": 1000,
+    "seed": 42,
+    "scope": "Conditional on the fixed offline cohort; no causal or all-user inference",
+    "differences": {
+      "item_cosine": {
+        "recall": {
+          "mean_difference": 0.024893564601401744,
+          "percentile_95_interval": [
+            0.021664206735032058,
+            0.02822758997076401
+          ]
+        },
+        "ndcg": {
+          "mean_difference": 0.029831407025182693,
+          "percentile_95_interval": [
+            0.027168429959566334,
+            0.03292122041968141
+          ]
+        }
+      },
+      "matrix_factorization": {
+        "recall": {
+          "mean_difference": 0.005904229767574756,
+          "percentile_95_interval": [
+            0.003932536990540357,
+            0.007923864589036128
+          ]
+        },
+        "ndcg": {
+          "mean_difference": 0.0031714145935112163,
+          "percentile_95_interval": [
+            0.0016436100647292458,
+            0.004630220710383831
+          ]
+        }
+      }
+    }
+  },
+  "scope": "Only selected configurations; frozen weights with deterministic historical inputs refreshed"
+}

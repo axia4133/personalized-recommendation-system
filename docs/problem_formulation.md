@@ -30,7 +30,7 @@ regression model is implemented here.
   capped by available pool size, with seed 42 and per-user stable randomness.
 - Primary future ranking metrics: Recall@10/20 and NDCG@10/20; additionally
   Precision@10/20 and Hit Rate@10/20. Metric implementations now have synthetic
-  unit tests in Milestone 6; no model evaluation has been executed.
+  unit tests and executed baseline comparisons in Milestone 6.
 - Default pair feature group is behavioral only. The optional static-genre
   group still requires the Milestone 4 metadata assumption and is disabled by
   default; any later inclusion must be a documented experiment.
@@ -197,6 +197,7 @@ Milestone 6 implements/tests these binary-relevance definitions in
 - Macro average equally over the fixed ranking users with positive denominators.
   Do not silently switch to interaction-weighted averages or sample candidates.
 
-No model metric values have been computed here. Test target values may be inspected
-for integrity/coverage, but not model choice or tuning. Model-level test results
-must stay untouched until choices are frozen.
+Actual model metrics are recorded in [the Milestone 6 results](../experiments/baselines/README.md).
+The test was evaluated after choices were frozen; it is now a completed
+benchmark. Test target values may be inspected for integrity/coverage, but must
+not inform further tuning. Future experiments need an explicit held-out policy.

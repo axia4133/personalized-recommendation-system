@@ -1,0 +1,142 @@
+{
+  "status": "frozen_before_test",
+  "frozen_at_utc": "2026-11-18T05:21:09.564858+00:00",
+  "configuration": {
+    "experiment_id": "baselines_v1",
+    "dataset_schema": "datasets_calendar_v1",
+    "seed": 42,
+    "ks": [
+      10,
+      20
+    ],
+    "evaluation_batch_size": 64,
+    "torch_threads": 4,
+    "bootstrap_replicates": 1000,
+    "selection_metric": "ndcg@20",
+    "selection_tiebreak": "recall@20 then model_id ascending",
+    "reference_items": 256,
+    "cosine_neighbors": [
+      10,
+      40
+    ],
+    "cosine_weights": [
+      0.5,
+      0.9
+    ],
+    "mf_dimensions": [
+      16,
+      32
+    ],
+    "mf_epochs": 3,
+    "mf_batch_size": 8192,
+    "mf_learning_rate": 0.005,
+    "mf_weight_decay": 1e-05,
+    "mf_weight": 0.8,
+    "popularity": "pre-cutoff observed rating >= protocol threshold; log1p count / max log1p count",
+    "scope": "Seven predeclared validation configurations; one selected per family before any test scores. CPU only; no neural tower or API."
+  },
+  "code_sha256": {
+    "src/models/baselines.py": "f91c6dfdca7186dc4c00a583614f7b495ea39e74a0cb921f13aa47265385f7e2",
+    "src/evaluation/run_baselines.py": "32db682ffd8993261453d60602e080363daa744a9a310c2c5570b411a5bc2345",
+    "src/evaluation/metrics.py": "9190106aaaac609a8fb4d568c296a4280a03f9b9217fe32249cbc705be41a35d",
+    "configs/temporal_protocol.json": "9314debeefd139a30c8b2939998f570a662f114b7e8160cb0c58c0c5d72af396",
+    "sql/evaluation/001_catalog.sql": "360f4912d9662dcfd952950ee3b09da57b676d6d1492eec1a07c5cc3f7f90de5",
+    "sql/evaluation/002_cohort_history.sql": "4136af11c0467201e39717b849a2c9d33b6f9148fdbb0bbf286e94c5f0159d8d",
+    "sql/evaluation/003_training_positives.sql": "79b00ec09cedf57a4c65ce38e4c8e1a9a0a6e15b4401babb3b61cce2c7210912",
+    "sql/evaluation/004_training_pairs.sql": "8600c55a8326200a66cccd7d65a6f5c3c958c9b0eb1fdf05c5fa7d66667cdb76",
+    "sql/evaluation/005_ground_truth.sql": "7fe0f625772cae57f1fa490b48e506e3d39cc62003ea327b55cdeb82550210fe"
+  },
+  "artifact_sha256": {
+    "artifacts/baselines/2026-11-17-v1/cosine.npz": "4ef8b2f7391074b5038768b9cc848db33a2088d0b9c1db59a549330d611f5f0c",
+    "artifacts/baselines/2026-11-17-v1/mf_d16.npz": "6ac4f4c167ddc2fe8bceae2e6d3c7ff6cb68819258ceaba3adec5641a71f5f14",
+    "artifacts/baselines/2026-11-17-v1/mf_d32.npz": "d77f942e462a124eaa315206122b514884e7805f755c352ddb4fbd9c846f1a28"
+  },
+  "selected": {
+    "item_cosine": {
+      "family": "item_cosine",
+      "model_id": "cosine_n40_w0.9",
+      "neighbors": 40,
+      "weight": 0.9
+    },
+    "matrix_factorization": {
+      "family": "matrix_factorization",
+      "model_id": "mf_d16",
+      "dimensions": 16,
+      "weight": 0.8
+    },
+    "popularity": {
+      "family": "popularity",
+      "model_id": "popularity_positive_count"
+    }
+  },
+  "validation_report_sha256": "2ea912e7f53bc2bc602f2d794cf284c73a1e619f705552008718551362172fe2",
+  "source_identity": {
+    "database": "movielens_full",
+    "database_oid": 17261,
+    "host": "127.0.0.1",
+    "port": 5432,
+    "relations": {
+      "datasets_calendar_v1.partition_metadata": 29606,
+      "datasets_calendar_v1.candidate_catalog": 29619,
+      "datasets_calendar_v1.label_events": 29635,
+      "datasets_calendar_v1.positive_truth": 29674,
+      "datasets_calendar_v1.ranking_users": 29681,
+      "datasets_calendar_v1.training_examples": 29648,
+      "datasets_calendar_v1.negative_sampling_audit": 29657,
+      "features_20190101.history_ratings": 29459,
+      "features_20200101.history_ratings": 23697,
+      "features_20210101.history_ratings": 29530
+    },
+    "snapshot_contexts": {
+      "train": {
+        "singleton": true,
+        "cutoff_utc": "2019-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1546300800,
+        "history_rows": 25979507,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.5330625789011316,
+        "recent_start_epoch": 1538524800,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1546300794,
+        "min_history_timestamp": 789652004
+      },
+      "validation": {
+        "singleton": true,
+        "cutoff_utc": "2020-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1577836800,
+        "history_rows": 27364974,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.5353850327064076,
+        "recent_start_epoch": 1570060800,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1577836786,
+        "min_history_timestamp": 789652004
+      },
+      "test": {
+        "singleton": true,
+        "cutoff_utc": "2021-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1609459200,
+        "history_rows": 29053133,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.539069297621017,
+        "recent_start_epoch": 1601683200,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1609459190,
+        "min_history_timestamp": 789652004
+      }
+    }
+  },
+  "selection_rule": "Maximum validation NDCG@20, then Recall@20, then model_id ascending"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-18T05:24:44.924259+00:00",
+  "checkpoints_unchanged": true,
+  "selection_precedes_test_truth": true,
+  "all_report_macro_means_reconciled": true,
+  "live_test_inputs_match_report": true,
+  "real_user_model_rankings_match_brute_force": 9,
+  "real_candidate_pools_match_dataset_helper": 3,
+  "raw_source_counts_unchanged": {
+    "ratings": 32000204,
+    "movies": 87585,
+    "tags": 2000072,
+    "links": 87585
+  },
+  "report_sha256": {
+    "validation.json": "2ea912e7f53bc2bc602f2d794cf284c73a1e619f705552008718551362172fe2",
+    "selection.json": "e4de58e7f9790b330e3a1be1ed3249a6ea51ded765628c4720da28d07f12bded",
+    "test_started.json": "0652f5ab3e3f4b7a4cb1c38718725ec18ce05e6437b7c0b41039217c34b81763",
+    "test.json": "f2a796239a332a29c828fc71988fd86a6a8d831612e027e701955a5a379068d0",
+    "comparison.csv": "b42f78bf2e35d242fc11bfd924aae6cf03fe6413047662e63749c87be84abeef"
+  }
+}

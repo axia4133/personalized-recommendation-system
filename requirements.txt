@@ -3,3 +3,8 @@ psycopg[binary]==3.3.6
 
 # Tests for ingestion loaders and benchmark validation.
 pytest==9.2.0
+
+# Sparse collaborative filtering, exhaustive scoring, and matrix factorization.
+numpy==2.5.5
+scipy==1.18.1
+torch==2.15.0

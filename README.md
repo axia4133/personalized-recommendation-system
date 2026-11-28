@@ -1,6 +1,6 @@
 # Personalized Movie Recommendation System
 
-Portfolio project: an end-to-end personalized movie recommendation and ranking pipeline using PostgreSQL, SQL, Python, and (later) PyTorch.
+Portfolio project: a personalized movie recommendation and ranking pipeline using PostgreSQL, SQL, Python, and PyTorch.
 
 ## Problem
 
@@ -30,7 +30,7 @@ See `data/README.md` for download instructions and usage conditions. Raw data fi
 |---|---|
 | Database | PostgreSQL (Docker) |
 | Processing | SQL, Python, Pandas, NumPy |
-| Machine learning | scikit-learn, PyTorch (later milestones) |
+| Machine learning | PyTorch matrix factorization; neural two-tower planned |
 | Evaluation | Custom ranking metrics (Recall@K, NDCG@K, and related) |
 | API | FastAPI (late milestone only) |
 | Infrastructure | Docker, Git/GitHub |
@@ -88,27 +88,39 @@ all validation positive labels and **20.58%** of test positives. Exclusion reaso
 and full denominators are recorded. See the [problem definition](docs/problem_formulation.md),
 [dataset runbook](docs/temporal_datasets.md), and [actual coverage evidence](experiments/datasets/README.md).
 
-**Milestone 6 in progress — Step 1/6 complete, Substep 3/3: ranking metrics.** Binary Recall, Precision,
-NDCG, and Hit Rate are implemented with 35 passing synthetic tests, including
-strict cohort matching and equal user weighting. See the
-[evaluation guide and six-step plan](docs/evaluation.md). Next is the popularity
-baseline using the same historical candidates and validation cohort.
-No model training or ranking scores have been executed. Labels must be at/after
-their feature cutoff; whole-history quality aggregates and context's full-source
-count are never training features. The pre-2020 snapshot now serves validation,
-not 2019 training labels. Learned preprocessing and model parameters remain fit
-from the initial training information budget.
+**Milestone 6 complete — all 6 steps finished, final Substep 3/3.** Popularity,
+restricted-reference item cosine, and logistic matrix factorization have been
+fitted and evaluated. Seven configurations used validation only; frozen winners
+were evaluated once on the same **6,082 test users** and exhaustive historical
+candidate pools. Test NDCG@20 is **0.060832** (popularity), **0.090664** (cosine),
+and **0.064004** (MF). Cosine's relative NDCG@20 gain over popularity is **49.04%**
+on this conditional offline cohort. These are model-recipe comparisons, not
+causal or all-user quality claims.
+
+Cosine fits 13,644,889 positive pre-2020 observations with 256 reference items.
+MF fits the 532,480 supervised pairs and falls back for **60.01%** of test users
+without fitted user IDs. Its training coverage differs from cosine's. All models
+retain the common cohort; none silently removes unknown IDs. See the
+[evaluation formulas and reproduction](docs/evaluation.md),
+[actual results and limitations](experiments/baselines/README.md), and
+[complete comparison table](experiments/baselines/2026-11-17-v1/comparison.csv).
+
+Next is Milestone 7: a neural two-tower model. No two-tower or API is implemented.
+Behavioral inputs remain cutoff-bound; complete-source audit counts never become
+features. Learned parameters stay frozen between validation and test, with only
+declared historical inputs refreshed. This test is now a completed benchmark;
+later tuning must use validation with an explicit held-out-test policy.
 
 The ingestion-method benchmark is complete: on the 15,424-rating development
 sample, median load times across three measured runs were 0.2052 seconds for
 batched INSERT and 0.0671 seconds for COPY. These are local sample measurements,
 not full-dataset throughput. See [configuration, actual results, tests, and
-limitations](experiments/ingestion/README.md). This is an engineering benchmark;
-model evaluation experiments have not started.
+limitations](experiments/ingestion/README.md). This engineering benchmark is
+separate from the executed recommendation comparisons.
 
 ## Local setup
 
-Requirements: Python 3.11+, Git, Docker Desktop (daemon running).
+Requirements: Python 3.13 (tested: 3.13.13), Git, Docker Desktop (daemon running).
 
 ```bash
 python3 -m venv .venv
@@ -128,7 +140,7 @@ Existing tables and rows persist in the Docker volume. See [data/README.md](data
 
 When finished, run `docker compose stop` and `deactivate`. Do not use `docker compose down -v` unless you intend to delete the database volume.
 
-Run unit tests with `python -m pytest -q`. With Docker running and the development database available, run the opt-in integration suite with `RECSYS_TEST_DATABASE=1 python -m pytest -q`. The executed suite passed 114 tests.
+Run unit tests with `python -m pytest -q`. With Docker running and the development database available, run the opt-in integration suite with `RECSYS_TEST_DATABASE=1 python -m pytest -q`. The executed suite passed 182 tests. The captured full dependency environment is in `requirements-lock.txt`.
 
 ## License and data usage
 

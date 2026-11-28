@@ -1,0 +1,22 @@
+{
+  "experiment_id": "baselines_v1",
+  "dataset_schema": "datasets_calendar_v1",
+  "seed": 42,
+  "ks": [10, 20],
+  "evaluation_batch_size": 64,
+  "torch_threads": 4,
+  "bootstrap_replicates": 1000,
+  "selection_metric": "ndcg@20",
+  "selection_tiebreak": "recall@20 then model_id ascending",
+  "reference_items": 256,
+  "cosine_neighbors": [10, 40],
+  "cosine_weights": [0.5, 0.9],
+  "mf_dimensions": [16, 32],
+  "mf_epochs": 3,
+  "mf_batch_size": 8192,
+  "mf_learning_rate": 0.005,
+  "mf_weight_decay": 0.00001,
+  "mf_weight": 0.8,
+  "popularity": "pre-cutoff observed rating >= protocol threshold; log1p count / max log1p count",
+  "scope": "Seven predeclared validation configurations; one selected per family before any test scores. CPU only; no neural tower or API."
+}
