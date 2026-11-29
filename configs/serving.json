@@ -1,0 +1,13 @@
+{
+  "selection": "experiments/research/2026-11-28-v1/selection.json",
+  "feature_schema": "features_20220101",
+  "as_of_utc": "2022-01-01T00:00:00+00:00",
+  "minimum_history": 5,
+  "encoding_batch_size": 4096,
+  "export_fetch_size": 100000,
+  "maximum_k": 100,
+  "default_bundle": "artifacts/serving/pre20220101-v1",
+  "retrieval": "exact_inner_product",
+  "performance_budget": {"p95_ms": 100, "k": 20, "concurrency": 1},
+  "scope": "Read-only frozen historical-user prototype; no training, live history updates, new-user onboarding, or fresh recommendation-quality evaluation"
+}

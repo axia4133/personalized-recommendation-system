@@ -1,0 +1,16 @@
+.git
+.venv
+.agents
+.codex
+.env
+.env.*
+data
+artifacts
+experiments
+tests
+notebooks
+**/__pycache__
+.pytest_cache
+*.npz
+*.npy
+*.zip

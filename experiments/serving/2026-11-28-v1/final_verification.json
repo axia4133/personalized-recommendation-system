@@ -1,0 +1,19 @@
+{
+  "status": "passed",
+  "original_frozen_score_and_export_audit": "verification.json",
+  "final_image_and_no_network_probe_match": true,
+  "runtime_source_and_lock_hashes_match": true,
+  "latest_pinned_container_http_p95_ms": 3.105770809634123,
+  "complete_suite_tests_passed": 594,
+  "model_retraining_or_new_quality_evaluation": false,
+  "reports_sha256": {
+    "container.json": "18001d1b331ed0f539393da25254c29e93b26c49cff77c7e2730d6f817e9d12d",
+    "container_pinned.json": "5b8b97df92469f48fd7e3e266de58fdeae6ff2fdec2536d040522774b6cc36c9",
+    "docker_verification.json": "a831c9200f68c1d2549b071fee38f5614de2f74d94b9fb7682540055cb8db266",
+    "export.json": "321afd75effee32a1587309a1a1fa6558aca608a71f1a115ce46af97aa471f18",
+    "native.json": "43554a4a31f9416c1db9200ce5218be7cea738a6c26527c4a91353d81a7db975",
+    "pinned_runtime.json": "6a50140c3f1a4fe0a27358da297daeb25d58664b80ea9fb7fe9115aa47b4b3ba",
+    "server_runtime.json": "d75899a391a085c48b02f8b9b209498308ceaa0584bc43470650723d39af330c",
+    "verification.json": "d1a3fc28892703aeec103d8ee7b11ae941e521584a9ab84942f87e3039e9654c"
+  }
+}

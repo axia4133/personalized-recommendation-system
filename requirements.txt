@@ -8,3 +8,7 @@ pytest==9.2.0
 numpy==2.5.5
 scipy==1.18.1
 torch==2.15.0
+
+# Local API and HTTP integration tests (runtime also has a separate lean lock).
+-r requirements-api.txt
+httpx==0.29.0

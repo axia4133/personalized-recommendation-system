@@ -1,0 +1,18 @@
+{
+  "runtime_sha256": {
+    "api.py": "3992719ababcf919b3bc25b4f9ac1ec8b6f090ffdf4b754652106ed13079e9e3",
+    "bundle.py": "0ab2b591db413ccb490972b2258b75af558ae0113b77bd60547267570229ec18",
+    "retrieval.py": "0c2a2235ba6c19b9a0669bf4df95a06790f8e0292369df09b072075bb0aa75d5"
+  },
+  "runtime_lock_sha256": "fdb104ea8f4cfb4525f8b1c2fbafa22fd2a1062e6ffe0707ef096c75c15b2219",
+  "python": "3.13.13",
+  "platform": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "warm_rss_bytes": 257134592,
+  "status": "passed",
+  "image_id": "sha256:5160c081441943e5e08f79c50b1a1931325c4829c89151350cc14b8b19c4d6df",
+  "same_image_as_no_network_probe": true,
+  "health": "healthy",
+  "score_contract": "float64 accumulation, exact seen-filtered top-K, static pre-2022 vectors",
+  "rss_scope": "Current warmed process RSS, not peak; differs by OS/page residency/allocator",
+  "measurement_run": "container_pinned.json"
+}

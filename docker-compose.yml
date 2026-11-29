@@ -17,5 +17,29 @@ services:
       timeout: 5s
       retries: 10
 
+  api:
+    profiles: ["api"]
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      RECSYS_BUNDLE_PATH: /bundle
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+    volumes:
+      - type: bind
+        source: ${RECSYS_BUNDLE_PATH:-./artifacts/serving/pre20220101-v1}
+        target: /bundle
+        read_only: true
+        bind:
+          create_host_path: false
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
 volumes:
   recsys_pgdata:

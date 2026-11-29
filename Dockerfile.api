@@ -1,0 +1,16 @@
+ARG PYTHON_IMAGE=registry-1.docker.io/library/python:3.13.13-slim@sha256:aa938a849bcb82dce8f49480f056ab82bf5c1c3ebc294f0430f37b6820e7f286
+FROM ${PYTHON_IMAGE}
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    OMP_NUM_THREADS=1 \
+    RECSYS_BUNDLE_PATH=/bundle
+WORKDIR /app
+COPY requirements-api-lock.txt /app/requirements-api-lock.txt
+RUN pip install --no-cache-dir -r requirements-api-lock.txt
+COPY src/serving/api.py src/serving/bundle.py src/serving/retrieval.py /app/src/serving/
+USER 10001:10001
+EXPOSE 8000
+HEALTHCHECK --interval=10s --timeout=3s --start-period=30s --retries=3 \
+  CMD ["python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=2)"]
+CMD ["uvicorn", "src.serving.api:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "1", "--no-access-log"]

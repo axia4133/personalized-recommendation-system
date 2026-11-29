@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "health": {
+    "status": "ok",
+    "model_version": "no_ids_seed42",
+    "as_of_utc": "2022-01-01T00:00:00+00:00",
+    "catalog_movies": 73483,
+    "supported_users": 193570,
+    "retrieval": "exact"
+  },
+  "immutable_bundle_checksums_match": true,
+  "all_historical_users_exported": 193618,
+  "eligible_serving_users": 193570,
+  "known_sparse_users_rejected": 48,
+  "frozen_checkpoint_unchanged": true,
+  "sampled_user_history_rows_match_database": 10,
+  "direct_frozen_torch_score_pairs_checked": 320,
+  "maximum_direct_torch_score_difference": 6.699484318417603e-07,
+  "maximum_reencoded_vector_difference": 3.5762786865234375e-07,
+  "http_responses_match_exact_service": 10,
+  "source_counts_unchanged": {
+    "ratings": 32000204,
+    "movies": 87585,
+    "tags": 2000072,
+    "links": 87585
+  },
+  "new_recommendation_quality_evaluation": false,
+  "model_retraining": false,
+  "report_sha256": {
+    "export.json": "321afd75effee32a1587309a1a1fa6558aca608a71f1a115ce46af97aa471f18",
+    "native.json": "43554a4a31f9416c1db9200ce5218be7cea738a6c26527c4a91353d81a7db975",
+    "container.json": "18001d1b331ed0f539393da25254c29e93b26c49cff77c7e2730d6f817e9d12d",
+    "docker_verification.json": "a831c9200f68c1d2549b071fee38f5614de2f74d94b9fb7682540055cb8db266",
+    "server_runtime.json": "d75899a391a085c48b02f8b9b209498308ceaa0584bc43470650723d39af330c"
+  }
+}

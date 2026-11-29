@@ -152,8 +152,20 @@ limitations accompany the aggregate gain. See [research methods/reproduction](do
 [actual results and failure analysis](experiments/research/README.md), and
 [all validation/confirmation comparisons](experiments/research/2026-11-28-v1/comparison.csv).
 The 2022 holdout is now **consumed**, not a tuning set or a reusable fresh test.
-Next is Milestone 9: package the frozen model for a local retrieval/API prototype.
-No API or ANN retrieval is implemented yet.
+
+**Milestone 9 complete — Step 6/6, final Substep 3/3.** The frozen model now
+serves exact top-K recommendations through a Docker-packaged FastAPI prototype.
+The exported pre-2022 snapshot covers **73,483 movies** and **193,570 eligible
+historical users**, with previously rated movies excluded. The runtime uses
+NumPy and exported artifacts without a database or PyTorch dependency.
+
+The final local container measured **3.11 ms HTTP p95** across 300 warmed K=20
+requests (100 users, three repeats, concurrency one). Returned IDs matched the
+full-sort reference; this is a local measurement, not a production capacity
+claim. Exact retrieval met the declared latency budget, so ANN remains deferred.
+See the [API runbook](docs/serving.md) and [executed serving evidence](experiments/serving/README.md).
+The API is a fixed **2022-01-01** historical snapshot, with no live histories or
+new-user onboarding. Next is Milestone 10: final documentation and portfolio presentation.
 
 The ingestion-method benchmark is complete: on the 15,424-rating development
 sample, median load times across three measured runs were 0.2052 seconds for
@@ -184,7 +196,7 @@ Existing tables and rows persist in the Docker volume. See [data/README.md](data
 
 When finished, run `docker compose stop` and `deactivate`. Do not use `docker compose down -v` unless you intend to delete the database volume.
 
-Run unit tests with `python -m pytest -q`. With Docker running and the development database available, run the opt-in integration suite with `RECSYS_TEST_DATABASE=1 python -m pytest -q`. The executed suite passed 342 tests. The captured full dependency environment is in `requirements-lock.txt`.
+Run unit tests with `python -m pytest -q`. With Docker running and the documented database/artifact prerequisites available, run the full opt-in suite with `RECSYS_TEST_DATABASE=1 RECSYS_TEST_HTTP=1 python -m pytest -q`. The executed suite passed 594 tests. See the [serving runbook](docs/serving.md) for API startup and integration prerequisites. The captured full dependency environment is in `requirements-lock.txt`.
 
 ## License and data usage
 

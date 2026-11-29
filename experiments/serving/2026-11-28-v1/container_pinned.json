@@ -1,0 +1,80 @@
+{
+  "status": "completed",
+  "label": "docker_pinned",
+  "scope": "Local warmed single-concurrency timing, not production capacity or recommendation-quality evaluation",
+  "workload": {
+    "users": 100,
+    "repeats": 3,
+    "k": 20,
+    "seed": 42,
+    "concurrency": 1,
+    "http_warmup_requests": 10,
+    "population": "Uniform sample of all eligible historical users, never future-label-conditioned"
+  },
+  "exact_partition": {
+    "requests": 300,
+    "mean_ms": 1.2539640403701924,
+    "p50_ms": 1.227271008247044,
+    "p95_ms": 1.4325577059935315,
+    "p99_ms": 2.7620004180062088,
+    "minimum_ms": 0.9582920029060915,
+    "maximum_ms": 3.1127080001169816
+  },
+  "exact_full_sort_reference": {
+    "requests": 300,
+    "mean_ms": 6.400172610058992,
+    "p50_ms": 6.278020999161527,
+    "p95_ms": 7.106835094600685,
+    "p99_ms": 8.90920475532765,
+    "minimum_ms": 6.130541994934902,
+    "maximum_ms": 12.040000001434237
+  },
+  "http_end_to_end": {
+    "requests": 300,
+    "mean_ms": 2.5923362204048317,
+    "p50_ms": 2.5345209942315705,
+    "p95_ms": 3.105770809634123,
+    "p99_ms": 3.36631625163136,
+    "minimum_ms": 1.9967910047853366,
+    "maximum_ms": 5.791374991531484
+  },
+  "full_sort_and_http_rank_agreement": true,
+  "maximum_http_score_difference": 0.0,
+  "http_error_contract": {
+    "invalid_user": 422,
+    "unknown_user": 404,
+    "invalid_k": 422
+  },
+  "health": {
+    "status": "ok",
+    "model_version": "no_ids_seed42",
+    "as_of_utc": "2022-01-01T00:00:00+00:00",
+    "catalog_movies": 73483,
+    "supported_users": 193570,
+    "retrieval": "exact"
+  },
+  "ann_decision": {
+    "implemented": false,
+    "reason": "Exact catalog scoring evaluated first; ANN would add approximation/operational cost",
+    "local_p95_budget_ms": 100,
+    "budget_met": true
+  },
+  "environment": {
+    "python": "3.13.13",
+    "numpy": "2.5.5",
+    "httpx": "0.29.0",
+    "system": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "machine": "arm64",
+    "cpu_count": 11,
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "VECLIB_MAXIMUM_THREADS": "1"
+    }
+  },
+  "benchmark_code_sha256": "70e2fc0493ff67ecd2218d0b6008ced219395f0ed7113e55f71a08e6c843256c",
+  "heldout_labels_read": false,
+  "model_changed": false,
+  "client_bundle_load_validate_ms": 146.5070830017794,
+  "bundle_manifest_sha256": "44d6c8f14c168a5a60c52057c580f57a73cef70ff28e4c65bec5e90c439e6d67"
+}

@@ -1,0 +1,4 @@
+# Lightweight offline inference runtime. No Torch, SciPy, or PostgreSQL client.
+numpy==2.5.5
+fastapi==0.165.0
+uvicorn==0.55.0

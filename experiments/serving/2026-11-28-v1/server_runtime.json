@@ -1,0 +1,8 @@
+{
+  "python": "3.13.13",
+  "system": "Linux-7.0.14-linuxkit-aarch64-with-glibc2.41",
+  "warm_rss_bytes": 110428160,
+  "image_id": "sha256:6404cb44e9eadbc88c04a2ba1453586b55431be8c3235c455dae757a79e5d40c",
+  "health_status": "healthy",
+  "scope": "Current warmed Linux server RSS, not peak; native timings were a separate host run"
+}

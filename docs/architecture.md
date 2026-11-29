@@ -45,6 +45,13 @@ flowchart TD
     AH --> AI[Global single-access record before pre-2022 feature build]
     AI --> AJ[Isolated 2022 cohort, four fixed models, exact scoring]
     AJ --> AK[Primary paired interval and secondary segment/failure reports]
+    AH --> AL[Frozen selected checkpoint and preprocessing]
+    P --> AM[Read-only pre-2022 serving SQL: all historical users and seen items]
+    AL --> AN[Offline bounded PyTorch vector export and provenance checks]
+    AM --> AN
+    AN --> AO[Ignored versioned bundle: vectors, seen CSR, titles, manifest]
+    AO --> AP[NumPy exact top-K with seen exclusions and deterministic ties]
+    AP --> AQ[Local FastAPI container: no database or PyTorch dependency]
 ```
 
 The two databases share one Docker PostgreSQL service and persistent named
@@ -101,5 +108,15 @@ weights/preprocessing frozen and share the same candidates/truth. Paired
 uncertainty and segment/exposure failures are reported with explicit denominators.
 The 2022 window is now consumed; M9 packages the frozen recipe without retuning.
 
-An API and ANN retrieval remain planned. Offline results do not establish online
-impact or production-scale serving.
+M9 exports all historical users, independent of held-out outcome eligibility,
+from a read-only repeatable-read transaction over the frozen pre-2022 snapshot.
+A validated versioned bundle caches user/item vectors, titles, and complete seen
+histories. Runtime exact dot-product scoring masks all previously rated movies
+and resolves score ties by movie ID. The loopback-bound FastAPI container uses
+NumPy without a database connection or PyTorch. Exported data stays ignored;
+configuration, source, tests, and measured aggregate reports are versioned.
+
+The API serves a fixed 2022-01-01 snapshot, not dynamic histories or new users.
+Exact retrieval met the local latency budget; ANN remains deferred. Offline
+quality and local sequential latency do not establish online impact or production
+capacity. See [the serving contract and reproduction guide](serving.md).
