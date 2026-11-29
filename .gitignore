@@ -21,6 +21,7 @@ data/raw/
 data/processed/
 *.csv
 !experiments/baselines/*/comparison.csv
+!experiments/two_tower/*/comparison.csv
 *.dat
 *.tsv
 *.zip

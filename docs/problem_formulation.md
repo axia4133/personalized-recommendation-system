@@ -201,3 +201,19 @@ Actual model metrics are recorded in [the Milestone 6 results](../experiments/ba
 The test was evaluated after choices were frozen; it is now a completed
 benchmark. Test target values may be inspected for integrity/coverage, but must
 not inform further tuning. Future experiments need an explicit held-out policy.
+
+## Milestone 7 development amendment
+
+The separate `configs/two_tower.json` experiment uses 2020 development validation
+only. The observed 2021 test is not treated as a fresh test or rescored. Before
+training, it reserves calendar 2022 as an unexamined historical confirmatory
+holdout with a pre-2022 cutoff; this milestone neither builds nor scores it.
+Before later access, final recipes/comparators, primary NDCG@20 endpoint,
+cohort/candidates, and permitted input refresh must be frozen. No post-validation
+refitting is included in that reservation.
+
+The tower uses a new independent entity-feature contract and explicitly enables
+the optional static unversioned genre assumption. It leaves version-one baseline
+configuration, behavioral pair whitelist, datasets, and archived reports intact.
+See [the tower guide](two_tower.md) for train-only preprocessing, feature scope,
+and the limits of development-validation comparisons.

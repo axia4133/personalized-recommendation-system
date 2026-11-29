@@ -1,0 +1,123 @@
+{
+  "status": "completed",
+  "evaluation": {
+    "model_id": "tower_d64_e1",
+    "dimensions": 64,
+    "epoch": 1,
+    "split": "validation",
+    "metrics": {
+      "10": {
+        "recall": 0.11626462672357765,
+        "precision": 0.13857592722183346,
+        "ndcg": 0.17910410764004664,
+        "hit_rate": 0.636109167249825
+      },
+      "20": {
+        "recall": 0.154520269461034,
+        "precision": 0.10268544436669,
+        "ndcg": 0.17282497378454842,
+        "hit_rate": 0.7027641707487754
+      }
+    },
+    "users": 5716,
+    "positive_labels": 137217,
+    "catalog_movies": 59952,
+    "exhaustive_candidate_scores": 339752118,
+    "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+    "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+    "unknown_user_ids": 2713,
+    "unknown_item_ids": 7375,
+    "truth_pairs_by_id_support": {
+      "known_user_known_item": 51425,
+      "known_user_unknown_item": 11829,
+      "unknown_user_known_item": 67022,
+      "unknown_user_unknown_item": 6941
+    },
+    "hits_at_20_by_id_support": {
+      "known_user_known_item": 1916,
+      "known_user_unknown_item": 3902,
+      "unknown_user_known_item": 3237,
+      "unknown_user_unknown_item": 2684
+    },
+    "user_id_segments": {
+      "known_user": {
+        "users": 3003,
+        "metrics": {
+          "10": {
+            "recall": 0.12233887453650412,
+            "precision": 0.13706293706293707,
+            "ndcg": 0.18086762103290532,
+            "hit_rate": 0.655011655011655
+          },
+          "20": {
+            "recall": 0.15988241573703668,
+            "precision": 0.09686979686979687,
+            "ndcg": 0.17363597899029137,
+            "hit_rate": 0.7226107226107226
+          }
+        }
+      },
+      "unknown_user": {
+        "users": 2713,
+        "metrics": {
+          "10": {
+            "recall": 0.10954108592659342,
+            "precision": 0.1402506450423885,
+            "ndcg": 0.1771520874709517,
+            "hit_rate": 0.6151861408035385
+          },
+          "20": {
+            "recall": 0.14858494868446342,
+            "precision": 0.10912274235164025,
+            "ndcg": 0.17192727801129146,
+            "hit_rate": 0.680796166605234
+          }
+        }
+      }
+    },
+    "representation_norms": {
+      "known_users": {
+        "rows": 3003,
+        "minimum": 2.266936779022217,
+        "median": 5.12135124206543,
+        "p95": 6.466431617736816,
+        "maximum": 9.875260353088379
+      },
+      "unknown_users": {
+        "rows": 2713,
+        "minimum": 2.449117660522461,
+        "median": 5.862730979919434,
+        "p95": 7.648482322692871,
+        "maximum": 10.539850234985352
+      },
+      "items": {
+        "rows": 59952,
+        "minimum": 1.0983664989471436,
+        "median": 4.327868461608887,
+        "p95": 6.36096715927124,
+        "maximum": 11.826603889465332
+      }
+    },
+    "logits_before_seen_mask": {
+      "count": 342685632,
+      "minimum": -13.871980667114258,
+      "maximum": 10.64652156829834,
+      "mean": -3.6469009394235643,
+      "standard_deviation": 1.6482082937348734
+    },
+    "maximum_score_batch_shape": [
+      64,
+      59952
+    ],
+    "evaluation_seconds": 3.1368361669883598,
+    "interpretation": "Development validation, not an independent or confirmatory test result",
+    "checkpoint_sha256": "79710ee5f7e09a61380f17128464c8e081394f38725e3f61c25f239a2322f5bc"
+  },
+  "training_losses_so_far": [
+    {
+      "epoch": 1,
+      "contrast_bce": 0.2732706776032081,
+      "maximum_preclip_gradient_norm": 0.17503806948661804
+    }
+  ]
+}

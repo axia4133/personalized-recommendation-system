@@ -1,0 +1,84 @@
+{
+  "status": "selected_on_development_validation",
+  "selected_model_id": "tower_d32_e1",
+  "selection_rule": "Maximum validation NDCG@20, then Recall@20, then lexical model ID",
+  "configuration": {
+    "experiment_id": "two_tower_v1",
+    "dataset_schema": "datasets_calendar_v1",
+    "seed": 42,
+    "dimensions": [
+      32,
+      64
+    ],
+    "id_embedding_dimensions": 16,
+    "hidden_dimensions": 64,
+    "epochs": 5,
+    "validation_epochs": [
+      1,
+      3,
+      5
+    ],
+    "batch_size": 4096,
+    "encoding_batch_size": 4096,
+    "evaluation_batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.1,
+    "id_dropout": 0.2,
+    "gradient_clip_norm": 5.0,
+    "torch_threads": 4,
+    "standardized_feature_clip": 8.0,
+    "ks": [
+      10,
+      20
+    ],
+    "selection_metric": "ndcg@20",
+    "selection_tiebreak": "recall@20 then model_id ascending",
+    "genre_metadata_policy": "static_unversioned_assumption",
+    "evaluation_policy": "development_validation_only",
+    "evaluation_split": "validation",
+    "prior_test_policy": "2021 test was observed during Milestone 6; never load its truth or call new scores blind test results",
+    "reserved_confirmatory_holdout": {
+      "cutoff_utc": "2022-01-01T00:00:00+00:00",
+      "label_end_utc": "2023-01-01T00:00:00+00:00",
+      "status": "reserved_not_built_or_scored",
+      "purpose": "Future Milestone 8 confirmation for frozen validation-selected recipes; no post-validation refitting"
+    },
+    "baseline_validation_report": "experiments/baselines/2026-11-17-v1/validation.json",
+    "scope": "Two fixed representation sizes, five epochs, three predeclared validation checkpoints each; no ablation, test scoring, API, or approximate retrieval"
+  },
+  "selected_at_utc": "2026-11-28T07:37:54.385521+00:00",
+  "validation_report_sha256": "81c839bd049680bf1b072249340392175e39948c2a59750a0c0588cff5ecbbbb",
+  "plan_sha256": "c87f9c235a1bf206a0f250f5774c529588e6b3f15858049e99f4a47ec0b96e5e",
+  "code_sha256": {
+    "src/models/two_tower.py": "c72d4299c30af97b70e85b91dec183ddd4229643befcd6e6c49704d95ea53c52",
+    "src/evaluation/run_two_tower.py": "20ec0ef2f1830b6bb398f43d5135e8b8f9b75dd30a4a6c04a75d16373fa4953f",
+    "configs/two_tower_features.json": "9b1648eea60cc57eb1da47730c54ff3eac5713e380e5ce67d50b683922eccc7e",
+    "configs/temporal_protocol.json": "9314debeefd139a30c8b2939998f570a662f114b7e8160cb0c58c0c5d72af396",
+    "src/models/baselines.py": "f91c6dfdca7186dc4c00a583614f7b495ea39e74a0cb921f13aa47265385f7e2",
+    "src/evaluation/run_baselines.py": "32db682ffd8993261453d60602e080363daa744a9a310c2c5570b411a5bc2345",
+    "src/evaluation/metrics.py": "9190106aaaac609a8fb4d568c296a4280a03f9b9217fe32249cbc705be41a35d",
+    "sql/evaluation/001_catalog.sql": "360f4912d9662dcfd952950ee3b09da57b676d6d1492eec1a07c5cc3f7f90de5",
+    "sql/evaluation/002_cohort_history.sql": "4136af11c0467201e39717b849a2c9d33b6f9148fdbb0bbf286e94c5f0159d8d",
+    "sql/evaluation/003_training_positives.sql": "79b00ec09cedf57a4c65ce38e4c8e1a9a0a6e15b4401babb3b61cce2c7210912",
+    "sql/evaluation/004_training_pairs.sql": "8600c55a8326200a66cccd7d65a6f5c3c958c9b0eb1fdf05c5fa7d66667cdb76",
+    "sql/evaluation/005_ground_truth.sql": "7fe0f625772cae57f1fa490b48e506e3d39cc62003ea327b55cdeb82550210fe",
+    "sql/two_tower/001_user_features.sql": "d8229ec0d2d6a8cb3a9f175786de192af912d86cdfddae31d5595b303fb7c565",
+    "sql/two_tower/002_item_features.sql": "a1a67d4a3026ce8c02f08f159b12c4bc083a05c0d2a8ef37cf08e860457c96dc"
+  },
+  "artifact_sha256": {
+    "artifacts/two_tower/2026-11-27-v1/tower_d32_e1.npz": "1796608a1ea3ec29ee531e06342c0e76c719cc52f9c276f64874e1bcbc39f038",
+    "artifacts/two_tower/2026-11-27-v1/tower_d32_e3.npz": "7d6940d49bf40d653a077a6639c006f4aaabbba9df0281056e9f838f85e27a2d",
+    "artifacts/two_tower/2026-11-27-v1/tower_d32_e5.npz": "55a26ff97999c556b26d735017a9460094dfdd8920e701400c84deba84cf30d1",
+    "artifacts/two_tower/2026-11-27-v1/tower_d64_e1.npz": "79710ee5f7e09a61380f17128464c8e081394f38725e3f61c25f239a2322f5bc",
+    "artifacts/two_tower/2026-11-27-v1/tower_d64_e3.npz": "571a79ae64d9971998c955eecd28b5294ea6fb07db1b85b8cbb05aaae5d66674",
+    "artifacts/two_tower/2026-11-27-v1/tower_d64_e5.npz": "b0524ffdf8c2bd3b8f571f8bb77de0c7283c2f53cece35497cf6603cfeb482c3"
+  },
+  "confirmatory_test_result": null,
+  "reserved_holdout": {
+    "cutoff_utc": "2022-01-01T00:00:00+00:00",
+    "label_end_utc": "2023-01-01T00:00:00+00:00",
+    "status": "reserved_not_built_or_scored",
+    "purpose": "Future Milestone 8 confirmation for frozen validation-selected recipes; no post-validation refitting"
+  }
+}

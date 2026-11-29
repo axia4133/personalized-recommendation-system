@@ -1,0 +1,143 @@
+{
+  "status": "completed",
+  "evaluation": {
+    "model_id": "tower_d64_e5",
+    "dimensions": 64,
+    "epoch": 5,
+    "split": "validation",
+    "metrics": {
+      "10": {
+        "recall": 0.10922231553992978,
+        "precision": 0.12571728481455563,
+        "ndcg": 0.13952188615162395,
+        "hit_rate": 0.6142407277816655
+      },
+      "20": {
+        "recall": 0.14989942260227612,
+        "precision": 0.09896780965710288,
+        "ndcg": 0.1428294612336532,
+        "hit_rate": 0.7011896431070679
+      }
+    },
+    "users": 5716,
+    "positive_labels": 137217,
+    "catalog_movies": 59952,
+    "exhaustive_candidate_scores": 339752118,
+    "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+    "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+    "unknown_user_ids": 2713,
+    "unknown_item_ids": 7375,
+    "truth_pairs_by_id_support": {
+      "known_user_known_item": 51425,
+      "known_user_unknown_item": 11829,
+      "unknown_user_known_item": 67022,
+      "unknown_user_unknown_item": 6941
+    },
+    "hits_at_20_by_id_support": {
+      "known_user_known_item": 1549,
+      "known_user_unknown_item": 4283,
+      "unknown_user_known_item": 2890,
+      "unknown_user_unknown_item": 2592
+    },
+    "user_id_segments": {
+      "known_user": {
+        "users": 3003,
+        "metrics": {
+          "10": {
+            "recall": 0.11939593186217438,
+            "precision": 0.13053613053613053,
+            "ndcg": 0.14681667846933935,
+            "hit_rate": 0.6436896436896437
+          },
+          "20": {
+            "recall": 0.16009665887355956,
+            "precision": 0.09710289710289711,
+            "ndcg": 0.14798527642015086,
+            "hit_rate": 0.7242757242757243
+          }
+        }
+      },
+      "unknown_user": {
+        "users": 2713,
+        "metrics": {
+          "10": {
+            "recall": 0.09796121350686651,
+            "precision": 0.12038333947659419,
+            "ndcg": 0.1314473335050705,
+            "hit_rate": 0.5816439366015481
+          },
+          "20": {
+            "recall": 0.13861217581913418,
+            "precision": 0.10103206782159971,
+            "ndcg": 0.1371225268418167,
+            "hit_rate": 0.6756358274972355
+          }
+        }
+      }
+    },
+    "representation_norms": {
+      "known_users": {
+        "rows": 3003,
+        "minimum": 3.306215286254883,
+        "median": 7.065235137939453,
+        "p95": 8.643583297729492,
+        "maximum": 11.171993255615234
+      },
+      "unknown_users": {
+        "rows": 2713,
+        "minimum": 4.266151428222656,
+        "median": 7.465691566467285,
+        "p95": 9.3435697555542,
+        "maximum": 12.004298210144043
+      },
+      "items": {
+        "rows": 59952,
+        "minimum": 1.9725220203399658,
+        "median": 5.416753768920898,
+        "p95": 7.195994853973389,
+        "maximum": 11.792634010314941
+      }
+    },
+    "logits_before_seen_mask": {
+      "count": 342685632,
+      "minimum": -16.535781860351562,
+      "maximum": 9.370123863220215,
+      "mean": -4.807361641700932,
+      "standard_deviation": 2.2555969316856315
+    },
+    "maximum_score_batch_shape": [
+      64,
+      59952
+    ],
+    "evaluation_seconds": 2.809054416997242,
+    "interpretation": "Development validation, not an independent or confirmatory test result",
+    "checkpoint_sha256": "b0524ffdf8c2bd3b8f571f8bb77de0c7283c2f53cece35497cf6603cfeb482c3"
+  },
+  "training_losses_so_far": [
+    {
+      "epoch": 1,
+      "contrast_bce": 0.2732706776032081,
+      "maximum_preclip_gradient_norm": 0.17503806948661804
+    },
+    {
+      "epoch": 2,
+      "contrast_bce": 0.19372764848745785,
+      "maximum_preclip_gradient_norm": 0.07487040758132935
+    },
+    {
+      "epoch": 3,
+      "contrast_bce": 0.18386204953377064,
+      "maximum_preclip_gradient_norm": 0.07327719777822495
+    },
+    {
+      "epoch": 4,
+      "contrast_bce": 0.17874750724205604,
+      "maximum_preclip_gradient_norm": 0.07965420186519623
+    },
+    {
+      "epoch": 5,
+      "contrast_bce": 0.17448187516285824,
+      "maximum_preclip_gradient_norm": 0.08264152705669403
+    }
+  ]
+}

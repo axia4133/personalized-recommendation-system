@@ -1,0 +1,25 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-28T07:40:08.128692+00:00",
+  "raw_source_counts_unchanged": {
+    "ratings": 32000204,
+    "movies": 87585,
+    "tags": 2000072,
+    "links": 87585
+  },
+  "checkpoint_hashes_match": true,
+  "all_macro_metrics_reconciled": true,
+  "live_validation_features_and_truth_match": true,
+  "same_reference_truth_and_candidates": true,
+  "zero_unknown_id_embedding_rows_verified": true,
+  "real_known_and_unknown_user_top_k_checks": 6,
+  "direct_forward_matches_cached_logits": 64,
+  "old_test_scored": false,
+  "reserved_2022_holdout_built_or_scored": false,
+  "report_sha256": {
+    "plan.json": "c87f9c235a1bf206a0f250f5774c529588e6b3f15858049e99f4a47ec0b96e5e",
+    "validation.json": "81c839bd049680bf1b072249340392175e39948c2a59750a0c0588cff5ecbbbb",
+    "selection.json": "f31ce74ab38e76ccb60eaa898734cc303afa3f9fbfd21be10628e086d1899497",
+    "comparison.csv": "91e942302c5cbed22425ee235819a359b515c2a0fb67f2df910367fc427537c0"
+  }
+}

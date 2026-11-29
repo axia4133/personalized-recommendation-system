@@ -35,6 +35,11 @@ flowchart TD
     Y --> Z
     Z --> AA[Validation-only selection and frozen checkpoint hashes]
     AA --> AB[One frozen test evaluation and aggregate comparison reports]
+    P --> AC[SQL independent user and movie feature exports]
+    V --> AD[Two PyTorch towers with train-only preprocessing and ID backoff]
+    AC --> AD
+    AD --> AE[Six development-validation checkpoints and selected model]
+    AE -.-> AF[Reserved 2022 confirmatory holdout: not built or scored]
 ```
 
 The two databases share one Docker PostgreSQL service and persistent named
@@ -73,5 +78,13 @@ local artifacts, while aggregate reports/configurations are versioned. Learned
 weights and similarities stay frozen for test; only declared history inputs
 refresh. The test has been used and cannot become a new tuning set.
 
-The neural two-tower and an API remain planned. Offline baseline results do not
-establish online impact or production-scale serving.
+The neural two-tower is now trained and evaluated on development validation.
+SQL provides pre-cutoff entity features; each tower encodes independently, with
+movie representations cached before exact batched scoring. Genres carry an
+explicit static unversioned metadata assumption. Train-only preprocessing and
+zero ID embeddings support feature-based inference for unfitted IDs without
+changing the common cohort. The observed 2021 test is not rescored; calendar
+2022 is reserved and remains unbuilt/unscored pending later frozen experiments.
+
+An API and ANN retrieval remain planned. Offline results do not establish online
+impact or production-scale serving.

@@ -1,0 +1,15 @@
+{
+  "user_numeric_fields": ["log_rating_count", "mean_rating", "rating_stddev", "log_recent_rating_count", "log_days_since_last_rating", "log_ratings_per_active_day", "known_genre_history_fraction"],
+  "item_numeric_fields": ["log_rating_count", "mean_rating", "shrunk_mean_rating", "log_recent_rating_count", "log_days_since_last_rating", "log_days_since_first_observed_rating", "recent_rating_share", "has_known_genres"],
+  "log_rule": "SQL natural log(1+x); count and per-active-day units as named; time variables are UTC days",
+  "rating_units": "MovieLens stars, observed explicit ratings only",
+  "training_history": "strictly before 2019-01-01 UTC",
+  "validation_history": "strictly before 2020-01-01 UTC",
+  "fitted_numeric_preprocessing": "Per-column train-ID median imputation; mean and population standard deviation fitted once on unique supervised training entities; constant scales replaced by one; standardized values clipped at configured bound",
+  "user_genres": "Vector of SQL historical centered genre affinities in the frozen item-training genre vocabulary; absent affinity zero",
+  "item_genres": "Multi-hot static labels in sorted unique vocabulary from supervised training items only",
+  "unknown_genre": "Ignore labels absent from the frozen vocabulary; report counts",
+  "unknown_id": "Embedding index zero, fixed zero vector; still encode own pre-cutoff features",
+  "separability": "No candidate-dependent user-item affinity, relative popularity, bias gap, seen flag, outcome, timestamp diagnostic, or source-wide count enters either tower",
+  "genre_metadata_policy": "static_unversioned_assumption; historical availability cannot be certified"
+}

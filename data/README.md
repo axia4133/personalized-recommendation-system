@@ -129,3 +129,10 @@ Milestone 6 now fits/evaluates baselines using read-only SQL exports from these
 snapshots. Aggregate results are in `experiments/baselines/`; fitted arrays and
 per-user records remain under ignored `artifacts/baselines/`. No database tables,
 raw CSVs, `clean` views, or dataset definitions are modified by baseline runs.
+
+Milestone 7 uses additional read-only SQL entity exports from the existing
+pre-2019/pre-2020 snapshots for training and development validation. It creates
+no database relations. Tower weights/scalers/ID maps and per-user metrics stay
+under ignored `artifacts/two_tower/`; aggregate reports live in
+`experiments/two_tower/`. The separately reserved 2022 holdout is not built or
+scored, and the already observed 2021 test is not rescored.

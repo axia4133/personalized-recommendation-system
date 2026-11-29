@@ -1,0 +1,135 @@
+{
+  "status": "predeclared_before_training",
+  "recorded_at_utc": "2026-11-28T07:37:04.801495+00:00",
+  "configuration": {
+    "experiment_id": "two_tower_v1",
+    "dataset_schema": "datasets_calendar_v1",
+    "seed": 42,
+    "dimensions": [
+      32,
+      64
+    ],
+    "id_embedding_dimensions": 16,
+    "hidden_dimensions": 64,
+    "epochs": 5,
+    "validation_epochs": [
+      1,
+      3,
+      5
+    ],
+    "batch_size": 4096,
+    "encoding_batch_size": 4096,
+    "evaluation_batch_size": 64,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout": 0.1,
+    "id_dropout": 0.2,
+    "gradient_clip_norm": 5.0,
+    "torch_threads": 4,
+    "standardized_feature_clip": 8.0,
+    "ks": [
+      10,
+      20
+    ],
+    "selection_metric": "ndcg@20",
+    "selection_tiebreak": "recall@20 then model_id ascending",
+    "genre_metadata_policy": "static_unversioned_assumption",
+    "evaluation_policy": "development_validation_only",
+    "evaluation_split": "validation",
+    "prior_test_policy": "2021 test was observed during Milestone 6; never load its truth or call new scores blind test results",
+    "reserved_confirmatory_holdout": {
+      "cutoff_utc": "2022-01-01T00:00:00+00:00",
+      "label_end_utc": "2023-01-01T00:00:00+00:00",
+      "status": "reserved_not_built_or_scored",
+      "purpose": "Future Milestone 8 confirmation for frozen validation-selected recipes; no post-validation refitting"
+    },
+    "baseline_validation_report": "experiments/baselines/2026-11-17-v1/validation.json",
+    "scope": "Two fixed representation sizes, five epochs, three predeclared validation checkpoints each; no ablation, test scoring, API, or approximate retrieval"
+  },
+  "code_sha256": {
+    "src/models/two_tower.py": "c72d4299c30af97b70e85b91dec183ddd4229643befcd6e6c49704d95ea53c52",
+    "src/evaluation/run_two_tower.py": "20ec0ef2f1830b6bb398f43d5135e8b8f9b75dd30a4a6c04a75d16373fa4953f",
+    "configs/two_tower_features.json": "9b1648eea60cc57eb1da47730c54ff3eac5713e380e5ce67d50b683922eccc7e",
+    "configs/temporal_protocol.json": "9314debeefd139a30c8b2939998f570a662f114b7e8160cb0c58c0c5d72af396",
+    "src/models/baselines.py": "f91c6dfdca7186dc4c00a583614f7b495ea39e74a0cb921f13aa47265385f7e2",
+    "src/evaluation/run_baselines.py": "32db682ffd8993261453d60602e080363daa744a9a310c2c5570b411a5bc2345",
+    "src/evaluation/metrics.py": "9190106aaaac609a8fb4d568c296a4280a03f9b9217fe32249cbc705be41a35d",
+    "sql/evaluation/001_catalog.sql": "360f4912d9662dcfd952950ee3b09da57b676d6d1492eec1a07c5cc3f7f90de5",
+    "sql/evaluation/002_cohort_history.sql": "4136af11c0467201e39717b849a2c9d33b6f9148fdbb0bbf286e94c5f0159d8d",
+    "sql/evaluation/003_training_positives.sql": "79b00ec09cedf57a4c65ce38e4c8e1a9a0a6e15b4401babb3b61cce2c7210912",
+    "sql/evaluation/004_training_pairs.sql": "8600c55a8326200a66cccd7d65a6f5c3c958c9b0eb1fdf05c5fa7d66667cdb76",
+    "sql/evaluation/005_ground_truth.sql": "7fe0f625772cae57f1fa490b48e506e3d39cc62003ea327b55cdeb82550210fe",
+    "sql/two_tower/001_user_features.sql": "d8229ec0d2d6a8cb3a9f175786de192af912d86cdfddae31d5595b303fb7c565",
+    "sql/two_tower/002_item_features.sql": "a1a67d4a3026ce8c02f08f159b12c4bc083a05c0d2a8ef37cf08e860457c96dc"
+  },
+  "source_identity": {
+    "database": "movielens_full",
+    "database_oid": 17261,
+    "host": "127.0.0.1",
+    "port": 5432,
+    "relations": {
+      "datasets_calendar_v1.partition_metadata": 29606,
+      "datasets_calendar_v1.candidate_catalog": 29619,
+      "datasets_calendar_v1.label_events": 29635,
+      "datasets_calendar_v1.positive_truth": 29674,
+      "datasets_calendar_v1.ranking_users": 29681,
+      "datasets_calendar_v1.training_examples": 29648,
+      "datasets_calendar_v1.negative_sampling_audit": 29657,
+      "features_20190101.history_ratings": 29459,
+      "features_20200101.history_ratings": 23697,
+      "features_20210101.history_ratings": 29530
+    },
+    "snapshot_contexts": {
+      "train": {
+        "singleton": true,
+        "cutoff_utc": "2019-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1546300800,
+        "history_rows": 25979507,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.5330625789011316,
+        "recent_start_epoch": 1538524800,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1546300794,
+        "min_history_timestamp": 789652004
+      },
+      "validation": {
+        "singleton": true,
+        "cutoff_utc": "2020-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1577836800,
+        "history_rows": 27364974,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.5353850327064076,
+        "recent_start_epoch": 1570060800,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1577836786,
+        "min_history_timestamp": 789652004
+      },
+      "test": {
+        "singleton": true,
+        "cutoff_utc": "2021-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1609459200,
+        "history_rows": 29053133,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.539069297621017,
+        "recent_start_epoch": 1601683200,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1609459190,
+        "min_history_timestamp": 789652004
+      }
+    }
+  },
+  "planned_checkpoint_evaluations": 6,
+  "test_truth_access_authorized": false
+}

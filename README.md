@@ -30,7 +30,7 @@ See `data/README.md` for download instructions and usage conditions. Raw data fi
 |---|---|
 | Database | PostgreSQL (Docker) |
 | Processing | SQL, Python, Pandas, NumPy |
-| Machine learning | PyTorch matrix factorization; neural two-tower planned |
+| Machine learning | PyTorch matrix factorization and neural two-tower |
 | Evaluation | Custom ranking metrics (Recall@K, NDCG@K, and related) |
 | API | FastAPI (late milestone only) |
 | Infrastructure | Docker, Git/GitHub |
@@ -105,11 +105,32 @@ retain the common cohort; none silently removes unknown IDs. See the
 [actual results and limitations](experiments/baselines/README.md), and
 [complete comparison table](experiments/baselines/2026-11-17-v1/comparison.csv).
 
-Next is Milestone 7: a neural two-tower model. No two-tower or API is implemented.
 Behavioral inputs remain cutoff-bound; complete-source audit counts never become
 features. Learned parameters stay frozen between validation and test, with only
 declared historical inputs refreshed. This test is now a completed benchmark;
 later tuning must use validation with an explicit held-out-test policy.
+
+**Milestone 7 complete — all 6 steps finished, final Substep 3/3.** Independent
+PyTorch user/movie towers consume learned IDs, historical SQL statistics, and
+genres under an explicit static-metadata assumption. Train-only scaling and
+zero-ID feature backoff retain users/items absent from fitted ID maps. The
+model trains on **532,480 positive/unknown contrasts**, not all source ratings.
+
+The selected **32-dimensional, epoch-1 checkpoint** scores validation
+Recall@20 **0.155389** and NDCG@20 **0.181179** on all **5,716 validation users**.
+Replayed cosine validation NDCG@20 is **0.095422** on identical targets and
+candidates. This is development evidence for different recipes/features,
+including unversioned genres; it does not isolate architecture as the cause.
+These 2020 validation scores must not be compared directly to the 2021 test
+scores above as a held-out improvement.
+
+No old test was rescored. Calendar-year **2022** is reserved as an unexamined
+historical confirmatory holdout and remains **unbuilt/unscored**. See the
+[two-tower contract and reproduction](docs/two_tower.md),
+[actual experiment and limitations](experiments/two_tower/README.md), and
+[validation comparison table](experiments/two_tower/2026-11-27-v1/comparison.csv).
+Next is Milestone 8: systematic experiments, ablations, and error analysis, with
+final choices frozen before the reserved holdout is accessed. No API is implemented.
 
 The ingestion-method benchmark is complete: on the 15,424-rating development
 sample, median load times across three measured runs were 0.2052 seconds for
@@ -140,7 +161,7 @@ Existing tables and rows persist in the Docker volume. See [data/README.md](data
 
 When finished, run `docker compose stop` and `deactivate`. Do not use `docker compose down -v` unless you intend to delete the database volume.
 
-Run unit tests with `python -m pytest -q`. With Docker running and the development database available, run the opt-in integration suite with `RECSYS_TEST_DATABASE=1 python -m pytest -q`. The executed suite passed 182 tests. The captured full dependency environment is in `requirements-lock.txt`.
+Run unit tests with `python -m pytest -q`. With Docker running and the development database available, run the opt-in integration suite with `RECSYS_TEST_DATABASE=1 python -m pytest -q`. The executed suite passed 236 tests. The captured full dependency environment is in `requirements-lock.txt`.
 
 ## License and data usage
 
