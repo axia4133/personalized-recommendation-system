@@ -1,0 +1,77 @@
+{
+  "status": "access_started_once",
+  "selection_sha256": "3f09509a405a9eb655b9a374a15be081a0d68aa3e586814449ac732b09cfaf01",
+  "run": "experiments/research/2026-11-28-v1",
+  "source_identity": {
+    "database": "movielens_full",
+    "database_oid": 17261,
+    "host": "127.0.0.1",
+    "port": 5432,
+    "relations": {
+      "datasets_calendar_v1.partition_metadata": 29606,
+      "datasets_calendar_v1.candidate_catalog": 29619,
+      "datasets_calendar_v1.label_events": 29635,
+      "datasets_calendar_v1.positive_truth": 29674,
+      "datasets_calendar_v1.ranking_users": 29681,
+      "datasets_calendar_v1.training_examples": 29648,
+      "datasets_calendar_v1.negative_sampling_audit": 29657,
+      "features_20190101.history_ratings": 29459,
+      "features_20200101.history_ratings": 23697,
+      "features_20210101.history_ratings": 29530
+    },
+    "snapshot_contexts": {
+      "train": {
+        "singleton": true,
+        "cutoff_utc": "2019-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1546300800,
+        "history_rows": 25979507,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.5330625789011316,
+        "recent_start_epoch": 1538524800,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1546300794,
+        "min_history_timestamp": 789652004
+      },
+      "validation": {
+        "singleton": true,
+        "cutoff_utc": "2020-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1577836800,
+        "history_rows": 27364974,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.5353850327064076,
+        "recent_start_epoch": 1570060800,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1577836786,
+        "min_history_timestamp": 789652004
+      },
+      "test": {
+        "singleton": true,
+        "cutoff_utc": "2021-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1609459200,
+        "history_rows": 29053133,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.539069297621017,
+        "recent_start_epoch": 1601683200,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1609459190,
+        "min_history_timestamp": 789652004
+      }
+    }
+  },
+  "started_at_utc": "2026-11-29T01:57:05.511215+00:00",
+  "cutoff_utc": "2022-01-01T00:00:00+00:00",
+  "label_end_utc": "2023-01-01T00:00:00+00:00",
+  "policy": "Workspace-wide single attempt; no tuning or unrecorded retry under a new run name"
+}

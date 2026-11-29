@@ -1,0 +1,51 @@
+{
+  "model_id": "decay001_seed42",
+  "specification": {
+    "family": "two_tower",
+    "model_id": "decay001_seed42",
+    "recipe_id": "decay001",
+    "seed": 42,
+    "ablation": "full",
+    "kind": "sweep",
+    "dimensions": 32,
+    "overrides": {
+      "weight_decay": 0.001
+    }
+  },
+  "split": "validation",
+  "metrics": {
+    "10": {
+      "recall": 0.11754286001496145,
+      "precision": 0.1405003498950315,
+      "ndcg": 0.19978071053551927,
+      "hit_rate": 0.6383834849545137
+    },
+    "20": {
+      "recall": 0.15414675844691092,
+      "precision": 0.10388383484954512,
+      "ndcg": 0.18938866764725992,
+      "hit_rate": 0.7020643806857942
+    }
+  },
+  "users": 5716,
+  "positive_labels": 137217,
+  "catalog_movies": 59952,
+  "exhaustive_candidates": 339752118,
+  "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+  "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+  "seconds": 2.4477827089867787,
+  "unknown_user_ids": 2713,
+  "unknown_item_ids": 7375,
+  "recipe_id": "decay001",
+  "seed": 42,
+  "ablation": "full",
+  "kind": "sweep",
+  "training_losses": [
+    {
+      "epoch": 1,
+      "contrast_bce": 0.2754391089081764,
+      "maximum_preclip_gradient_norm": 0.17944446206092834
+    }
+  ],
+  "checkpoint_sha256": "c2526c5dabb1e4dcfa0379bebf47d9c77f79b43256d4728b20add72e58cfec1d"
+}

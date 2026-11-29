@@ -124,13 +124,36 @@ including unversioned genres; it does not isolate architecture as the cause.
 These 2020 validation scores must not be compared directly to the 2021 test
 scores above as a held-out improvement.
 
-No old test was rescored. Calendar-year **2022** is reserved as an unexamined
-historical confirmatory holdout and remains **unbuilt/unscored**. See the
+At Milestone 7's close, no old test was rescored and calendar-year **2022** was
+reserved as an unexamined historical confirmatory holdout. See the
 [two-tower contract and reproduction](docs/two_tower.md),
 [actual experiment and limitations](experiments/two_tower/README.md), and
 [validation comparison table](experiments/two_tower/2026-11-27-v1/comparison.csv).
-Next is Milestone 8: systematic experiments, ablations, and error analysis, with
-final choices frozen before the reserved holdout is accessed. No API is implemented.
+Those historical M7 reports remain intact; M8's confirmation is recorded separately below.
+
+**Milestone 8 complete — all 6 steps finished, final Substep 3/3.** A fixed
+23-fit validation study compared four retrained feature ablations across three
+seeds plus eight one-factor sweeps. Seed-42 selection chose the **feature-only
+two-tower with all ID embeddings frozen at zero**. Movie statistics carried much
+of the measured benefit; learned IDs did not improve this recipe's NDCG.
+
+After freezing all choices, the single reserved **2022 confirmation** evaluated
+four fixed models on **5,576 users**, **105,760 positives**, and identical
+exhaustive historical candidates. NDCG@20 was **0.144706** for the selected
+tower, **0.084598** for cosine, **0.059706** for MF, and **0.059166** for popularity.
+The primary tower-minus-cosine paired difference was **+0.060108**, with 95%
+user-bootstrap interval **[0.054138, 0.065633]**, meeting the prespecified criterion
+conditional on these fitted models and this cohort. Only **24.76%** of all
+observed 2022 positives enter the warm-history benchmark.
+
+The final tower gave **zero top-20 exposure/hits to movies with fewer than 20
+prior ratings**, and cosine did better in the small sparse-user segment. These
+limitations accompany the aggregate gain. See [research methods/reproduction](docs/research.md),
+[actual results and failure analysis](experiments/research/README.md), and
+[all validation/confirmation comparisons](experiments/research/2026-11-28-v1/comparison.csv).
+The 2022 holdout is now **consumed**, not a tuning set or a reusable fresh test.
+Next is Milestone 9: package the frozen model for a local retrieval/API prototype.
+No API or ANN retrieval is implemented yet.
 
 The ingestion-method benchmark is complete: on the 15,424-rating development
 sample, median load times across three measured runs were 0.2052 seconds for
@@ -161,7 +184,7 @@ Existing tables and rows persist in the Docker volume. See [data/README.md](data
 
 When finished, run `docker compose stop` and `deactivate`. Do not use `docker compose down -v` unless you intend to delete the database volume.
 
-Run unit tests with `python -m pytest -q`. With Docker running and the development database available, run the opt-in integration suite with `RECSYS_TEST_DATABASE=1 python -m pytest -q`. The executed suite passed 236 tests. The captured full dependency environment is in `requirements-lock.txt`.
+Run unit tests with `python -m pytest -q`. With Docker running and the development database available, run the opt-in integration suite with `RECSYS_TEST_DATABASE=1 python -m pytest -q`. The executed suite passed 342 tests. The captured full dependency environment is in `requirements-lock.txt`.
 
 ## License and data usage
 

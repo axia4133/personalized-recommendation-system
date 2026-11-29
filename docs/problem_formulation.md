@@ -217,3 +217,15 @@ the optional static unversioned genre assumption. It leaves version-one baseline
 configuration, behavioral pair whitelist, datasets, and archived reports intact.
 See [the tower guide](two_tower.md) for train-only preprocessing, feature scope,
 and the limits of development-validation comparisons.
+
+## Milestone 8 confirmation record
+
+The reserved calendar-2022 holdout was built/scored once after the complete
+validation study and selection freeze. The original 2019/2020/2021 datasets and
+reports remain unchanged; separate `features_20220101` and
+`datasets_confirmatory_2022` provide cutoff-bound inputs and the new cohort.
+The single primary endpoint is selected-tower-minus-fixed-cosine macro NDCG@20,
+with a fixed user-paired 95% percentile bootstrap criterion. Other comparisons
+and segment findings are secondary/exploratory. See [the research protocol](research.md).
+Calendar 2022 is now consumed and cannot guide new model selection or become a
+fresh test under another run name. Future serving uses the frozen selected recipe.

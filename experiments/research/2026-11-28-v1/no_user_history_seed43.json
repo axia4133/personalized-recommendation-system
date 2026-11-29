@@ -1,0 +1,49 @@
+{
+  "model_id": "no_user_history_seed43",
+  "specification": {
+    "family": "two_tower",
+    "model_id": "no_user_history_seed43",
+    "recipe_id": "no_user_history",
+    "seed": 43,
+    "ablation": "no_user_history",
+    "kind": "ablation",
+    "dimensions": 32,
+    "overrides": {}
+  },
+  "split": "validation",
+  "metrics": {
+    "10": {
+      "recall": 0.1149906700795045,
+      "precision": 0.13712386284114766,
+      "ndcg": 0.1878720981947556,
+      "hit_rate": 0.634184744576627
+    },
+    "20": {
+      "recall": 0.15252429036712534,
+      "precision": 0.10284289713086074,
+      "ndcg": 0.1801287988955172,
+      "hit_rate": 0.6999650104968509
+    }
+  },
+  "users": 5716,
+  "positive_labels": 137217,
+  "catalog_movies": 59952,
+  "exhaustive_candidates": 339752118,
+  "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+  "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+  "seconds": 2.4473158340115333,
+  "unknown_user_ids": 2713,
+  "unknown_item_ids": 7375,
+  "recipe_id": "no_user_history",
+  "seed": 43,
+  "ablation": "no_user_history",
+  "kind": "ablation",
+  "training_losses": [
+    {
+      "epoch": 1,
+      "contrast_bce": 0.29307661343079344,
+      "maximum_preclip_gradient_norm": 0.20677903294563293
+    }
+  ],
+  "checkpoint_sha256": "08c21f5108a2d9be769d1557c9a173bc89961353bfca6a82113aab64263ad1c4"
+}

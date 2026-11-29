@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "verified_at_utc": "2026-11-29T02:03:53.879032+00:00",
+  "validation_runs_checked": 23,
+  "confirmation_models_checked": 4,
+  "all_report_macro_means_reconciled": true,
+  "item_segment_truth_and_exposure_partitions_reconcile": true,
+  "selected_segment_report_reproduced": true,
+  "selected_no_id_weights_all_zero": true,
+  "real_known_and_unknown_user_top_k_checks": 6,
+  "frozen_artifacts_unchanged": true,
+  "global_single_access_marker_bound_to_selection": true,
+  "source_counts_unchanged": {
+    "ratings": 32000204,
+    "movies": 87585,
+    "tags": 2000072,
+    "links": 87585
+  },
+  "live_confirmation_inputs_and_truth_match": true,
+  "holdout_integrity_checks_all_zero": true,
+  "primary_prespecified_criterion_met": true,
+  "report_sha256": {
+    "plan.json": "5cfec815ee4e8249a261a4ccab771973beb4895fa58de663610b85c63e6981ab",
+    "validation.json": "41deb12099c253407aee86975682c769551f6f47d0cc88b3ed6b99ca04dd9fa8",
+    "selection.json": "3f09509a405a9eb655b9a374a15be081a0d68aa3e586814449ac732b09cfaf01",
+    "confirmation_started.json": "989de318c7bf692121949425356e187d885933e9d064866bd0fe3c713ff8aab4",
+    "holdout_features.json": "9ed6a11a5ebaf92cd002f20662acc271e109a8de082ddd99a8704cb458cf4796",
+    "holdout_dataset.json": "11a064ff247612962a4938e7b1513580dbaf4e2303352c5477100718ba080869",
+    "confirmation.json": "94ec4c7b6470364dffe721a9b3c84ecff165a1ba0a369801624f374af93459be",
+    "comparison.csv": "e2bf9a4aed1783fe00612ce5297e12a74c5a6ab493daf587635880351a571adf"
+  }
+}

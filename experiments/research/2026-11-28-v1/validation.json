@@ -1,0 +1,1639 @@
+{
+  "status": "completed",
+  "phase": "validation",
+  "configuration": {
+    "experiment_id": "research_v1",
+    "dataset_schema": "datasets_calendar_v1",
+    "tower_configuration": "configs/two_tower.json",
+    "tower_validation_report": "experiments/two_tower/2026-11-27-v1/validation.json",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "selection_seed": 42,
+    "selection_metric": "ndcg@20",
+    "ablations": [
+      "full",
+      "no_genres",
+      "no_user_history",
+      "no_item_statistics",
+      "no_ids"
+    ],
+    "base_overrides": {
+      "dimensions": 32,
+      "epochs": 1
+    },
+    "sweeps": [
+      {
+        "recipe_id": "dim16",
+        "field": "dimensions",
+        "value": 16
+      },
+      {
+        "recipe_id": "dim64",
+        "field": "dimensions",
+        "value": 64
+      },
+      {
+        "recipe_id": "lr0003",
+        "field": "learning_rate",
+        "value": 0.0003
+      },
+      {
+        "recipe_id": "lr003",
+        "field": "learning_rate",
+        "value": 0.003
+      },
+      {
+        "recipe_id": "decay0",
+        "field": "weight_decay",
+        "value": 0.0
+      },
+      {
+        "recipe_id": "decay001",
+        "field": "weight_decay",
+        "value": 0.001
+      },
+      {
+        "recipe_id": "batch1024",
+        "field": "batch_size",
+        "value": 1024
+      },
+      {
+        "recipe_id": "id_dropout04",
+        "field": "id_dropout",
+        "value": 0.4
+      }
+    ],
+    "ks": [
+      10,
+      20
+    ],
+    "bootstrap_replicates": 1000,
+    "bootstrap_seed": 42,
+    "holdout_schema": "datasets_confirmatory_2022",
+    "holdout_feature_schema": "features_20220101",
+    "holdout_split": "confirmatory_2022",
+    "cutoff_utc": "2022-01-01T00:00:00+00:00",
+    "label_end_utc": "2023-01-01T00:00:00+00:00",
+    "positive_rating_threshold": 4.0,
+    "minimum_history_ratings": 5,
+    "primary_comparator": "cosine_n40_w0.9",
+    "primary_endpoint": "selected tower minus fixed cosine, macro NDCG@20 on reserved 2022 warm-history cohort",
+    "user_history_bins": [
+      5,
+      20,
+      100,
+      500
+    ],
+    "item_rating_count_bins": [
+      1,
+      20,
+      200
+    ],
+    "recent_user_days": 90,
+    "confirmation_policy": "One frozen selection; no post-validation refit; refresh only deterministic pre-2022 inputs; all four models use identical exhaustive candidates and truth; no selection using holdout or segments",
+    "scope": "23 validation fits: 15 matched feature/seed cells plus 8 one-factor sweeps; seed42 selection only; 2021 test not rescored; one 2022 confirmation"
+  },
+  "results": [
+    {
+      "model_id": "full_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "full_seed42",
+        "recipe_id": "full",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11788904750618574,
+          "precision": 0.1405003498950315,
+          "ndcg": 0.18925540839951485,
+          "hit_rate": 0.6385584324702589
+        },
+        "20": {
+          "recall": 0.1553885184591324,
+          "precision": 0.10423372988103569,
+          "ndcg": 0.18117941642475993,
+          "hit_rate": 0.7074877536738978
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.7292896670114715,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "full",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.27218622588194336,
+          "maximum_preclip_gradient_norm": 0.1806999295949936
+        }
+      ],
+      "checkpoint_sha256": "9909e83ee88edd83649fbc753d789cf212a4c9a4bae8206d9dfc99c526417ca7"
+    },
+    {
+      "model_id": "full_seed43",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "full_seed43",
+        "recipe_id": "full",
+        "seed": 43,
+        "ablation": "full",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.1177408604493198,
+          "precision": 0.1391007697690693,
+          "ndcg": 0.18954819735790313,
+          "hit_rate": 0.6347095871238628
+        },
+        "20": {
+          "recall": 0.15768245312728005,
+          "precision": 0.10530965710286914,
+          "ndcg": 0.18314178661343575,
+          "hit_rate": 0.7094121763470959
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.460186458003591,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "full",
+      "seed": 43,
+      "ablation": "full",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.27683824736338397,
+          "maximum_preclip_gradient_norm": 0.17865492403507233
+        }
+      ],
+      "checkpoint_sha256": "9d14cc7f465ed3a6699a42f8da6247d7138fcf865325ecd31d06c15e303904a2"
+    },
+    {
+      "model_id": "full_seed44",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "full_seed44",
+        "recipe_id": "full",
+        "seed": 44,
+        "ablation": "full",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11652419834901197,
+          "precision": 0.1391707487753674,
+          "ndcg": 0.1827052490947097,
+          "hit_rate": 0.636109167249825
+        },
+        "20": {
+          "recall": 0.15433708776772226,
+          "precision": 0.10331525542337298,
+          "ndcg": 0.17567445481682029,
+          "hit_rate": 0.7046885934219734
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.728945709008258,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "full",
+      "seed": 44,
+      "ablation": "full",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.27418100971442,
+          "maximum_preclip_gradient_norm": 0.16947507858276367
+        }
+      ],
+      "checkpoint_sha256": "cc3e1c526ccff2ff40eca19eab15b1e792642216b8d66e37a7ac20a9fd86006f"
+    },
+    {
+      "model_id": "no_genres_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_genres_seed42",
+        "recipe_id": "no_genres",
+        "seed": 42,
+        "ablation": "no_genres",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11884824914099879,
+          "precision": 0.14062281315605318,
+          "ndcg": 0.1864353777011407,
+          "hit_rate": 0.63925822253324
+        },
+        "20": {
+          "recall": 0.15612707290844188,
+          "precision": 0.10385759272218334,
+          "ndcg": 0.17868415394282397,
+          "hit_rate": 0.7109867039888034
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.6152973330026725,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_genres",
+      "seed": 42,
+      "ablation": "no_genres",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2800886888916676,
+          "maximum_preclip_gradient_norm": 0.18273808062076569
+        }
+      ],
+      "checkpoint_sha256": "31d4bcef54c6ea3a932299c8a766741569aed33c0dc93fa3f2c1f4278a5001b9"
+    },
+    {
+      "model_id": "no_genres_seed43",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_genres_seed43",
+        "recipe_id": "no_genres",
+        "seed": 43,
+        "ablation": "no_genres",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11832359941685772,
+          "precision": 0.13966060181945417,
+          "ndcg": 0.19634587270623186,
+          "hit_rate": 0.633484954513646
+        },
+        "20": {
+          "recall": 0.16157203654938157,
+          "precision": 0.10677921623512947,
+          "ndcg": 0.19070113216758883,
+          "hit_rate": 0.7137858642407278
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 3.0116493749956135,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_genres",
+      "seed": 43,
+      "ablation": "no_genres",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2854815961076663,
+          "maximum_preclip_gradient_norm": 0.1765604466199875
+        }
+      ],
+      "checkpoint_sha256": "6e7b7676cd32c1e939e99ee53b73d5fe29d888cd1372a21f5706122914a53984"
+    },
+    {
+      "model_id": "no_genres_seed44",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_genres_seed44",
+        "recipe_id": "no_genres",
+        "seed": 44,
+        "ablation": "no_genres",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.1186843940030961,
+          "precision": 0.1396780965710287,
+          "ndcg": 0.18812059294859318,
+          "hit_rate": 0.6383834849545137
+        },
+        "20": {
+          "recall": 0.15773833721436722,
+          "precision": 0.10509097270818755,
+          "ndcg": 0.1817661218752997,
+          "hit_rate": 0.7085374387683695
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.897959041001741,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_genres",
+      "seed": 44,
+      "ablation": "no_genres",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2825867533683777,
+          "maximum_preclip_gradient_norm": 0.17282675206661224
+        }
+      ],
+      "checkpoint_sha256": "27fdce87372368865c10d1f0104feef101d8b58ff142f6572eae1270ba1cc519"
+    },
+    {
+      "model_id": "no_user_history_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_user_history_seed42",
+        "recipe_id": "no_user_history",
+        "seed": 42,
+        "ablation": "no_user_history",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11656691416241419,
+          "precision": 0.1395031490552834,
+          "ndcg": 0.18749521264302763,
+          "hit_rate": 0.6376836948915325
+        },
+        "20": {
+          "recall": 0.15316979099960967,
+          "precision": 0.10380510846745977,
+          "ndcg": 0.1795275320156978,
+          "hit_rate": 0.7029391182645206
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.90822099999059,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_user_history",
+      "seed": 42,
+      "ablation": "no_user_history",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.28760794538718004,
+          "maximum_preclip_gradient_norm": 0.1813613772392273
+        }
+      ],
+      "checkpoint_sha256": "7e9f3e255ee0f1585d75981c359d6a49babf9e98d5ccb04a1c33ca196dff39e1"
+    },
+    {
+      "model_id": "no_user_history_seed43",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_user_history_seed43",
+        "recipe_id": "no_user_history",
+        "seed": 43,
+        "ablation": "no_user_history",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.1149906700795045,
+          "precision": 0.13712386284114766,
+          "ndcg": 0.1878720981947556,
+          "hit_rate": 0.634184744576627
+        },
+        "20": {
+          "recall": 0.15252429036712534,
+          "precision": 0.10284289713086074,
+          "ndcg": 0.1801287988955172,
+          "hit_rate": 0.6999650104968509
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.4473158340115333,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_user_history",
+      "seed": 43,
+      "ablation": "no_user_history",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.29307661343079344,
+          "maximum_preclip_gradient_norm": 0.20677903294563293
+        }
+      ],
+      "checkpoint_sha256": "08c21f5108a2d9be769d1557c9a173bc89961353bfca6a82113aab64263ad1c4"
+    },
+    {
+      "model_id": "no_user_history_seed44",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_user_history_seed44",
+        "recipe_id": "no_user_history",
+        "seed": 44,
+        "ablation": "no_user_history",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11621167752315928,
+          "precision": 0.139555633310007,
+          "ndcg": 0.18158431129849642,
+          "hit_rate": 0.6366340097970609
+        },
+        "20": {
+          "recall": 0.1546990141693943,
+          "precision": 0.10376137158852344,
+          "ndcg": 0.1750215814528992,
+          "hit_rate": 0.7043386983904829
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.9024624160083476,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_user_history",
+      "seed": 44,
+      "ablation": "no_user_history",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2891205533192708,
+          "maximum_preclip_gradient_norm": 0.1815505474805832
+        }
+      ],
+      "checkpoint_sha256": "5ee228aaae3b32e580ffacf0ac29f6a2351fdf0330267646cf34193725366b80"
+    },
+    {
+      "model_id": "no_item_statistics_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_item_statistics_seed42",
+        "recipe_id": "no_item_statistics",
+        "seed": 42,
+        "ablation": "no_item_statistics",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.028477356261372613,
+          "precision": 0.048337998600419874,
+          "ndcg": 0.06100386546706145,
+          "hit_rate": 0.2853393981805458
+        },
+        "20": {
+          "recall": 0.04804724669338042,
+          "precision": 0.04462911126662001,
+          "ndcg": 0.0632245202449894,
+          "hit_rate": 0.4207487753673898
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.409678583004279,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_item_statistics",
+      "seed": 42,
+      "ablation": "no_item_statistics",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.4057414284119239,
+          "maximum_preclip_gradient_norm": 0.14852865040302277
+        }
+      ],
+      "checkpoint_sha256": "984f694b576bc04d0a456af255aa89641b93b06781a895559fdc22ad71a093b4"
+    },
+    {
+      "model_id": "no_item_statistics_seed43",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_item_statistics_seed43",
+        "recipe_id": "no_item_statistics",
+        "seed": 43,
+        "ablation": "no_item_statistics",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.027007992906747658,
+          "precision": 0.044874037788663404,
+          "ndcg": 0.0577409936978216,
+          "hit_rate": 0.28184044786564033
+        },
+        "20": {
+          "recall": 0.05141221261753677,
+          "precision": 0.046903428971308614,
+          "ndcg": 0.06463848933528021,
+          "hit_rate": 0.42774667599720084
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.8563073330005864,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_item_statistics",
+      "seed": 43,
+      "ablation": "no_item_statistics",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.4106964432276212,
+          "maximum_preclip_gradient_norm": 0.19033898413181305
+        }
+      ],
+      "checkpoint_sha256": "1324eb917ea89a4821ffa840c36a69c9f84a532742f5984f628f133e8d4481b8"
+    },
+    {
+      "model_id": "no_item_statistics_seed44",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_item_statistics_seed44",
+        "recipe_id": "no_item_statistics",
+        "seed": 44,
+        "ablation": "no_item_statistics",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.02888219542091647,
+          "precision": 0.050279916025192446,
+          "ndcg": 0.06193000734515607,
+          "hit_rate": 0.2984604618614416
+        },
+        "20": {
+          "recall": 0.04883885173829881,
+          "precision": 0.0466147655703289,
+          "ndcg": 0.0645032196189428,
+          "hit_rate": 0.41952414275717287
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.337740582996048,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_item_statistics",
+      "seed": 44,
+      "ablation": "no_item_statistics",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.4086586053554828,
+          "maximum_preclip_gradient_norm": 0.11729494482278824
+        }
+      ],
+      "checkpoint_sha256": "66158b4926a6ab01bbc82f94c298e3ffe2d7c4cde70fc46fe76649b0398b45d3"
+    },
+    {
+      "model_id": "no_ids_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_ids_seed42",
+        "recipe_id": "no_ids",
+        "seed": 42,
+        "ablation": "no_ids",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11812753438042667,
+          "precision": 0.1408852344296711,
+          "ndcg": 0.20041433753774937,
+          "hit_rate": 0.6387333799860042
+        },
+        "20": {
+          "recall": 0.15425544221688986,
+          "precision": 0.10363890832750175,
+          "ndcg": 0.18960112034744075,
+          "hit_rate": 0.7022393282015396
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.813192000001436,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_ids",
+      "seed": 42,
+      "ablation": "no_ids",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2734144869905252,
+          "maximum_preclip_gradient_norm": 0.18064351379871368
+        }
+      ],
+      "checkpoint_sha256": "d7b4d12cb977377c2610e03a27db4c22f6806e01784e118bb505c5758a68843b"
+    },
+    {
+      "model_id": "no_ids_seed43",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_ids_seed43",
+        "recipe_id": "no_ids",
+        "seed": 43,
+        "ablation": "no_ids",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11637920861989386,
+          "precision": 0.13743876836948915,
+          "ndcg": 0.19450599707899802,
+          "hit_rate": 0.6298110566829951
+        },
+        "20": {
+          "recall": 0.15686039885352612,
+          "precision": 0.10473233030090973,
+          "ndcg": 0.18772423699287089,
+          "hit_rate": 0.7064380685794261
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.6164663749950705,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_ids",
+      "seed": 43,
+      "ablation": "no_ids",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2782197749385467,
+          "maximum_preclip_gradient_norm": 0.1786545217037201
+        }
+      ],
+      "checkpoint_sha256": "2ecf20ec455c781a3a242582d1a268c7b16799666d2e475f9928eab7fd25f013"
+    },
+    {
+      "model_id": "no_ids_seed44",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "no_ids_seed44",
+        "recipe_id": "no_ids",
+        "seed": 44,
+        "ablation": "no_ids",
+        "kind": "ablation",
+        "dimensions": 32,
+        "overrides": {}
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11542721619688925,
+          "precision": 0.13757872638208538,
+          "ndcg": 0.19249375857735132,
+          "hit_rate": 0.6315605318404479
+        },
+        "20": {
+          "recall": 0.1527689456625875,
+          "precision": 0.10289538138558432,
+          "ndcg": 0.18419449424913936,
+          "hit_rate": 0.6999650104968509
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.848978458001511,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "no_ids",
+      "seed": 44,
+      "ablation": "no_ids",
+      "kind": "ablation",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2758385778619693,
+          "maximum_preclip_gradient_norm": 0.16959597170352936
+        }
+      ],
+      "checkpoint_sha256": "7db3ec81f4f25011e6f72c53300d29dc6a2282b9ac6fef0420977ddfcbb5c0d0"
+    },
+    {
+      "model_id": "dim16_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "dim16_seed42",
+        "recipe_id": "dim16",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "sweep",
+        "dimensions": 16,
+        "overrides": {
+          "dimensions": 16
+        }
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11688754298618305,
+          "precision": 0.1392407277816655,
+          "ndcg": 0.18311960969829605,
+          "hit_rate": 0.6378586424072779
+        },
+        "20": {
+          "recall": 0.151917103637909,
+          "precision": 0.10216934919524143,
+          "ndcg": 0.1746355946023527,
+          "hit_rate": 0.700664800559832
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.8710665830003563,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "dim16",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "sweep",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2792913645505905,
+          "maximum_preclip_gradient_norm": 0.19787979125976562
+        }
+      ],
+      "checkpoint_sha256": "adc674b9302b55418e3a3d3dc6cc65077a6e0417bc0fc9f7e1116e53af948c5e"
+    },
+    {
+      "model_id": "dim64_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "dim64_seed42",
+        "recipe_id": "dim64",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "sweep",
+        "dimensions": 64,
+        "overrides": {
+          "dimensions": 64
+        }
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11626462672357765,
+          "precision": 0.13857592722183346,
+          "ndcg": 0.17910410764004664,
+          "hit_rate": 0.636109167249825
+        },
+        "20": {
+          "recall": 0.154520269461034,
+          "precision": 0.10268544436669,
+          "ndcg": 0.17282497378454842,
+          "hit_rate": 0.7027641707487754
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 3.0231484999967506,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "dim64",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "sweep",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2732706776032081,
+          "maximum_preclip_gradient_norm": 0.17503806948661804
+        }
+      ],
+      "checkpoint_sha256": "08fb00c90c6947baa537ae4612acaf5bec01bb46d13736ed3c20c1ef74e47425"
+    },
+    {
+      "model_id": "lr0003_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "lr0003_seed42",
+        "recipe_id": "lr0003",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "sweep",
+        "dimensions": 32,
+        "overrides": {
+          "learning_rate": 0.0003
+        }
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.07402522092300831,
+          "precision": 0.10251924422673198,
+          "ndcg": 0.12760055741169654,
+          "hit_rate": 0.5061231630510846
+        },
+        "20": {
+          "recall": 0.11156828208635,
+          "precision": 0.08328376487053885,
+          "ndcg": 0.12720079502761206,
+          "hit_rate": 0.61074177746676
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.7993722499959404,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "lr0003",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "sweep",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.37285361863099614,
+          "maximum_preclip_gradient_norm": 0.18385536968708038
+        }
+      ],
+      "checkpoint_sha256": "7371775152a412bc25a68a768bf8169f1e5cc74f1eb3daa6be0f4c782901d18b"
+    },
+    {
+      "model_id": "lr003_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "lr003_seed42",
+        "recipe_id": "lr003",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "sweep",
+        "dimensions": 32,
+        "overrides": {
+          "learning_rate": 0.003
+        }
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.10976138312489156,
+          "precision": 0.12639958012596222,
+          "ndcg": 0.15411817723809107,
+          "hit_rate": 0.6093421973407978
+        },
+        "20": {
+          "recall": 0.1499619286149702,
+          "precision": 0.09803184044786564,
+          "ndcg": 0.15413206801905524,
+          "hit_rate": 0.6983904828551435
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.6761775000049965,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "lr003",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "sweep",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.22856588535583935,
+          "maximum_preclip_gradient_norm": 0.21410715579986572
+        }
+      ],
+      "checkpoint_sha256": "52cdb1ff28e9a0768790dd6d4915b12ef9bd6c65a7e987ee19dd2a50ebf98ae0"
+    },
+    {
+      "model_id": "decay0_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "decay0_seed42",
+        "recipe_id": "decay0",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "sweep",
+        "dimensions": 32,
+        "overrides": {
+          "weight_decay": 0.0
+        }
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11546232358502437,
+          "precision": 0.13827851644506647,
+          "ndcg": 0.18218604473850714,
+          "hit_rate": 0.6368089573128062
+        },
+        "20": {
+          "recall": 0.15357391897332798,
+          "precision": 0.10330650804758572,
+          "ndcg": 0.17556675587433132,
+          "hit_rate": 0.7083624912526242
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.69359725000686,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "decay0",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "sweep",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.27114244928726783,
+          "maximum_preclip_gradient_norm": 0.1806165874004364
+        }
+      ],
+      "checkpoint_sha256": "9251edf77c788b0493955743ce230ad0b13c397ee843b7bf551a1c9a46faedeb"
+    },
+    {
+      "model_id": "decay001_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "decay001_seed42",
+        "recipe_id": "decay001",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "sweep",
+        "dimensions": 32,
+        "overrides": {
+          "weight_decay": 0.001
+        }
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11754286001496145,
+          "precision": 0.1405003498950315,
+          "ndcg": 0.19978071053551927,
+          "hit_rate": 0.6383834849545137
+        },
+        "20": {
+          "recall": 0.15414675844691092,
+          "precision": 0.10388383484954512,
+          "ndcg": 0.18938866764725992,
+          "hit_rate": 0.7020643806857942
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 2.4477827089867787,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "decay001",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "sweep",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2754391089081764,
+          "maximum_preclip_gradient_norm": 0.17944446206092834
+        }
+      ],
+      "checkpoint_sha256": "c2526c5dabb1e4dcfa0379bebf47d9c77f79b43256d4728b20add72e58cfec1d"
+    },
+    {
+      "model_id": "batch1024_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "batch1024_seed42",
+        "recipe_id": "batch1024",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "sweep",
+        "dimensions": 32,
+        "overrides": {
+          "batch_size": 1024
+        }
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.10736726705014829,
+          "precision": 0.12288313505948215,
+          "ndcg": 0.15028779306709075,
+          "hit_rate": 0.6035689293212037
+        },
+        "20": {
+          "recall": 0.14934444100983538,
+          "precision": 0.09704338698390484,
+          "ndcg": 0.15192365334296107,
+          "hit_rate": 0.697515745276417
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 3.1392943750106497,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "batch1024",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "sweep",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.21542367949508703,
+          "maximum_preclip_gradient_norm": 0.1891477406024933
+        }
+      ],
+      "checkpoint_sha256": "0b86c9f57c1b8b87988b8e76290421de4ec3f54f9ff2b18ab9d50778fc2d9be9"
+    },
+    {
+      "model_id": "id_dropout04_seed42",
+      "specification": {
+        "family": "two_tower",
+        "model_id": "id_dropout04_seed42",
+        "recipe_id": "id_dropout04",
+        "seed": 42,
+        "ablation": "full",
+        "kind": "sweep",
+        "dimensions": 32,
+        "overrides": {
+          "id_dropout": 0.4
+        }
+      },
+      "split": "validation",
+      "metrics": {
+        "10": {
+          "recall": 0.11792835255260489,
+          "precision": 0.14085024492652204,
+          "ndcg": 0.19782652843090634,
+          "hit_rate": 0.6394331700489853
+        },
+        "20": {
+          "recall": 0.1547486539337734,
+          "precision": 0.10409377186843947,
+          "ndcg": 0.18798769436485635,
+          "hit_rate": 0.7034639608117564
+        }
+      },
+      "users": 5716,
+      "positive_labels": 137217,
+      "catalog_movies": 59952,
+      "exhaustive_candidates": 339752118,
+      "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+      "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+      "seconds": 3.3806288329942618,
+      "unknown_user_ids": 2713,
+      "unknown_item_ids": 7375,
+      "recipe_id": "id_dropout04",
+      "seed": 42,
+      "ablation": "full",
+      "kind": "sweep",
+      "training_losses": [
+        {
+          "epoch": 1,
+          "contrast_bce": 0.2728509769989894,
+          "maximum_preclip_gradient_norm": 0.180693119764328
+        }
+      ],
+      "checkpoint_sha256": "486bf0f70a42c18ebf81629fd249a5de559941a4854bc2ecd5520ad657044f08"
+    }
+  ],
+  "ablation_summary": {
+    "control": "full",
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "k": 20,
+    "ablation_run_count": 15,
+    "omitted_sweep_count": 8,
+    "recipes": {
+      "full": {
+        "ablation": "full",
+        "count": 3,
+        "metrics": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": 0.707196174480989,
+              "sample_sd": 0.002375252140706338
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": 0.17999855261833866,
+              "sample_sd": 0.0038711872257968724
+            },
+            "precision": {
+              "count": 3,
+              "mean": 0.10428621413575928,
+              "sample_sd": 0.0009982361757318225
+            },
+            "recall": {
+              "count": 3,
+              "mean": 0.15580268645137824,
+              "sample_sd": 0.001710707073576015
+            }
+          }
+        },
+        "paired_differences": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": 0.0,
+              "sample_sd": 0.0
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": 0.0,
+              "sample_sd": 0.0
+            },
+            "precision": {
+              "count": 3,
+              "mean": 0.0,
+              "sample_sd": 0.0
+            },
+            "recall": {
+              "count": 3,
+              "mean": 0.0,
+              "sample_sd": 0.0
+            }
+          }
+        }
+      },
+      "no_genres": {
+        "ablation": "no_genres",
+        "count": 3,
+        "metrics": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": 0.711103335665967,
+              "sample_sd": 0.0026261558780493683
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": 0.1837171359952375,
+              "sample_sd": 0.006241536949002681
+            },
+            "precision": {
+              "count": 3,
+              "mean": 0.10524259388850012,
+              "sample_sd": 0.0014667013072161117
+            },
+            "recall": {
+              "count": 3,
+              "mean": 0.15847914889073023,
+              "sample_sd": 0.0027970535779040084
+            }
+          }
+        },
+        "paired_differences": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": 0.0039071611849778405,
+              "sample_sd": 0.00044027492624624306
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": 0.003718583376898843,
+              "sample_sd": 0.0054311536812803015
+            },
+            "precision": {
+              "count": 3,
+              "mean": 0.0009563797527408491,
+              "sample_sd": 0.0011641023122368837
+            },
+            "recall": {
+              "count": 3,
+              "mean": 0.00267646243935199,
+              "sample_sd": 0.0016959460637942614
+            }
+          }
+        }
+      },
+      "no_ids": {
+        "ablation": "no_ids",
+        "count": 3,
+        "metrics": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": 0.7028808024259389,
+              "sample_sd": 0.0032838600945418995
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": 0.18717328386315035,
+              "sample_sd": 0.002745098077495609
+            },
+            "precision": {
+              "count": 3,
+              "mean": 0.10375554000466526,
+              "sample_sd": 0.0009240116560234915
+            },
+            "recall": {
+              "count": 3,
+              "mean": 0.15462826224433449,
+              "sample_sd": 0.0020710488606158766
+            }
+          }
+        },
+        "paired_differences": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": -0.004315372055050171,
+              "sample_sd": 0.0011908431220353437
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": 0.007174731244811679,
+              "sample_sd": 0.0022455194347549
+            },
+            "precision": {
+              "count": 3,
+              "mean": -0.0005306741310940055,
+              "sample_sd": 9.635357850395694e-05
+            },
+            "recall": {
+              "count": 3,
+              "mean": -0.0011744242070437412,
+              "sample_sd": 0.0003747585938688251
+            }
+          }
+        }
+      },
+      "no_item_statistics": {
+        "ablation": "no_item_statistics",
+        "count": 3,
+        "metrics": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": 0.42267319804058784,
+              "sample_sd": 0.004436221950002078
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": 0.06412207639973748,
+              "sample_sd": 0.00078024339935312
+            },
+            "precision": {
+              "count": 3,
+              "mean": 0.046049101936085836,
+              "sample_sd": 0.0012381889055365532
+            },
+            "recall": {
+              "count": 3,
+              "mean": 0.04943277034973866,
+              "sample_sd": 0.0017593474373881759
+            }
+          }
+        },
+        "paired_differences": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": -0.2845229764404012,
+              "sample_sd": 0.002596856085632411
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": -0.11587647621860118,
+              "sample_sd": 0.004084073424719886
+            },
+            "precision": {
+              "count": 3,
+              "mean": -0.058237112199673424,
+              "sample_sd": 0.0014594317779430296
+            },
+            "recall": {
+              "count": 3,
+              "mean": -0.10636991610163955,
+              "sample_sd": 0.0009255520509733144
+            }
+          }
+        }
+      },
+      "no_user_history": {
+        "ablation": "no_user_history",
+        "count": 3,
+        "metrics": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": 0.7024142757172848,
+              "sample_sd": 0.0022335803594828504
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": 0.17822597078803804,
+              "sample_sd": 0.0027913193517682105
+            },
+            "precision": {
+              "count": 3,
+              "mean": 0.10346979239561466,
+              "sample_sd": 0.0005433474794023893
+            },
+            "recall": {
+              "count": 3,
+              "mean": 0.1534643651787098,
+              "sample_sd": 0.0011168869075618918
+            }
+          }
+        },
+        "paired_differences": {
+          "20": {
+            "hit_rate": {
+              "count": 3,
+              "mean": -0.004781898763704236,
+              "sample_sd": 0.004553119033343429
+            },
+            "ndcg": {
+              "count": 3,
+              "mean": -0.001772581830300592,
+              "sample_sd": 0.0011846775264207682
+            },
+            "precision": {
+              "count": 3,
+              "mean": -0.0008164217401446192,
+              "sample_sd": 0.0014946583782164003
+            },
+            "recall": {
+              "count": 3,
+              "mean": -0.0023383212726684663,
+              "sample_sd": 0.0027619871648391758
+            }
+          }
+        }
+      }
+    }
+  },
+  "code_sha256": {
+    "src/models/two_tower.py": "c72d4299c30af97b70e85b91dec183ddd4229643befcd6e6c49704d95ea53c52",
+    "src/evaluation/run_two_tower.py": "20ec0ef2f1830b6bb398f43d5135e8b8f9b75dd30a4a6c04a75d16373fa4953f",
+    "configs/two_tower_features.json": "9b1648eea60cc57eb1da47730c54ff3eac5713e380e5ce67d50b683922eccc7e",
+    "configs/temporal_protocol.json": "9314debeefd139a30c8b2939998f570a662f114b7e8160cb0c58c0c5d72af396",
+    "src/models/baselines.py": "f91c6dfdca7186dc4c00a583614f7b495ea39e74a0cb921f13aa47265385f7e2",
+    "src/evaluation/run_baselines.py": "32db682ffd8993261453d60602e080363daa744a9a310c2c5570b411a5bc2345",
+    "src/evaluation/metrics.py": "9190106aaaac609a8fb4d568c296a4280a03f9b9217fe32249cbc705be41a35d",
+    "sql/evaluation/001_catalog.sql": "360f4912d9662dcfd952950ee3b09da57b676d6d1492eec1a07c5cc3f7f90de5",
+    "sql/evaluation/002_cohort_history.sql": "4136af11c0467201e39717b849a2c9d33b6f9148fdbb0bbf286e94c5f0159d8d",
+    "sql/evaluation/003_training_positives.sql": "79b00ec09cedf57a4c65ce38e4c8e1a9a0a6e15b4401babb3b61cce2c7210912",
+    "sql/evaluation/004_training_pairs.sql": "8600c55a8326200a66cccd7d65a6f5c3c958c9b0eb1fdf05c5fa7d66667cdb76",
+    "sql/evaluation/005_ground_truth.sql": "7fe0f625772cae57f1fa490b48e506e3d39cc62003ea327b55cdeb82550210fe",
+    "sql/two_tower/001_user_features.sql": "d8229ec0d2d6a8cb3a9f175786de192af912d86cdfddae31d5595b303fb7c565",
+    "sql/two_tower/002_item_features.sql": "a1a67d4a3026ce8c02f08f159b12c4bc083a05c0d2a8ef37cf08e860457c96dc",
+    "src/models/research_tower.py": "ecb0d6a5b0e97e3a860b1181df5adaad2cda560c0a60d9f92cfb58efa5288c47",
+    "src/evaluation/run_research.py": "bb6b5dca72a8c4d01babca9db7e1d33b8bfb50d013c24cbc6ef860181c7e601b",
+    "src/evaluation/research_analysis.py": "029f6c3bb0a068b58089c98346cbf9d89373b56958c6903eeab746f308e23f53",
+    "src/evaluation/summarize_research.py": "d1faf56177d91eda1b83c3a5d3d9aad206d2676cf4884f5fe0b16b45798ce5c4",
+    "src/data/build_confirmatory_holdout.py": "6d61e63b28855c7291ac7f7d178ca6cf95fa81a8d44431cc1e7a71c36f27c7c8",
+    "src/features/build_sql_features.py": "cbc51eb62fbc54d8f9bb8b2ba66c2e366112121cbb58e2b287f8d05b18cb6c86",
+    "src/data/build_temporal_datasets.py": "b8d720c97fae203821a92ee39f2e72c6f08cbf8a5ed1474a388ba74a88acba96",
+    "configs/features.json": "096b760d00446a615081db677a38db0b9beafd3cdb205994adc87dfddbfe6b98",
+    "configs/two_tower.json": "1c755fab379dc2e3ff935d5ad49ea457ea7e6a5976f360e97c2432dba5ae7c19",
+    "sql/holdout/001_tables.sql": "8a866ceb4cb45ed7fc0750962d674f4e2af03bb672861c9ebb46c9a6a5fdb8f6",
+    "sql/holdout/002_catalog.sql": "f216e90a808f80f7716a81fe83f3150ac8031698c900620b983ac65f89563d8f",
+    "sql/holdout/003_label_events.sql": "c16f0fb55f43f7742a29339f8f49550cec13cc4380e0890022a97ed632a58284",
+    "sql/holdout/004_derived.sql": "52c9a60b83007ceece9f730687321ccfee7e02b17182698dad051e84d343903a",
+    "sql/holdout/005_summary.sql": "5e7720c8ba16e52e882d603598236e96e97a35f37f97ce039e910d0ab89bc88c",
+    "sql/holdout/006_integrity.sql": "cedc68bec80262b4214b339ae63391262d78deb561fc4ae20355f4b91159ac45",
+    "sql/features/001_history.sql": "74a41affb16d1a20d1c03532cfcbceabdb9c275e376d90785206be3c7780ea16",
+    "sql/features/002_history_indexes.sql": "01ac4c788d15c2fa203982c109e44e3dde9dcaa124f0094e15cec296fdf02d7d",
+    "sql/features/003_movie_genres.sql": "be15d906c7993e0ee9983bd5eaf5c30ae0c584bc94426b1cc0ef3cdf04e6c581",
+    "sql/features/004_user_features.sql": "e6913c0637b6113583b737c721db11d9e883a232e7d34644c87ae91444263230",
+    "sql/features/005_movie_features.sql": "2cba09eaa732fe948de66eb07cc66f3426dee69876ddeae391325286fbcf9cc5",
+    "sql/features/006_user_genre_features.sql": "5158b35425bea30e6ff4f84bead13d0700f1536cd08a8eac594e682873e569c1",
+    "sql/features/007_user_history_features.sql": "4d04b111d13a4b75bac0b30c3c830555749b5789e1c2265c1be28dbb8c6c36d0",
+    "sql/features/008_snapshot_context.sql": "3929cec334e209355fd3796883071ddf617225ce6a560ac2738b0b2d68c638e2",
+    "sql/features/009_feature_indexes.sql": "fae705b16c3340db8d6f843379f0f1b5b0bf5135ad8e497b0b0f13a1fd88fa89",
+    "sql/features/010_user_item_features.sql": "a7413bb96bad411b4aecc9ae4fe35e436bf28514beb2115de1d2a2a64ef64f33",
+    "sql/features/011_validate_snapshot.sql": "2328844d306e68be6d020d6fca6e65e4a1ce4ab2ecbeb8f295802dd40a05f798"
+  },
+  "source_identity": {
+    "database": "movielens_full",
+    "database_oid": 17261,
+    "host": "127.0.0.1",
+    "port": 5432,
+    "relations": {
+      "datasets_calendar_v1.partition_metadata": 29606,
+      "datasets_calendar_v1.candidate_catalog": 29619,
+      "datasets_calendar_v1.label_events": 29635,
+      "datasets_calendar_v1.positive_truth": 29674,
+      "datasets_calendar_v1.ranking_users": 29681,
+      "datasets_calendar_v1.training_examples": 29648,
+      "datasets_calendar_v1.negative_sampling_audit": 29657,
+      "features_20190101.history_ratings": 29459,
+      "features_20200101.history_ratings": 23697,
+      "features_20210101.history_ratings": 29530
+    },
+    "snapshot_contexts": {
+      "train": {
+        "singleton": true,
+        "cutoff_utc": "2019-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1546300800,
+        "history_rows": 25979507,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.5330625789011316,
+        "recent_start_epoch": 1538524800,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1546300794,
+        "min_history_timestamp": 789652004
+      },
+      "validation": {
+        "singleton": true,
+        "cutoff_utc": "2020-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1577836800,
+        "history_rows": 27364974,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.5353850327064076,
+        "recent_start_epoch": 1570060800,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1577836786,
+        "min_history_timestamp": 789652004
+      },
+      "test": {
+        "singleton": true,
+        "cutoff_utc": "2021-01-01T00:00:00+00:00",
+        "cutoff_epoch": 1609459200,
+        "history_rows": 29053133,
+        "source_database": "movielens_full",
+        "movie_prior_count": 20,
+        "genre_prior_weight": 5,
+        "global_mean_rating": 3.539069297621017,
+        "recent_start_epoch": 1601683200,
+        "recent_window_days": 90,
+        "source_rating_rows": 32000204,
+        "genre_metadata_policy": "static_unversioned_assumption",
+        "max_history_timestamp": 1609459190,
+        "min_history_timestamp": 789652004
+      }
+    }
+  },
+  "source_counts": {
+    "ratings": 32000204,
+    "movies": 87585,
+    "tags": 2000072,
+    "links": 87585
+  },
+  "seconds": 107.59854091700981,
+  "completed_at_utc": "2026-11-29T01:56:24.054663+00:00",
+  "archive_control_reproduced": true,
+  "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+  "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+  "positive_training_item_ids_sha256": "94bf8a4aa2b6cd9aa4569ec7fe5edf3a4b357ec6682e26e91232297c50757a3f"
+}

@@ -1,5 +1,9 @@
 # Milestone 7: independent neural user and movie towers
 
+Subsequent status: [Milestone 8](research.md) has completed the reserved 2022
+confirmation. The reservation described below records M7's policy at that time;
+it is no longer an unexamined window. Original M7 configs/reports remain intact.
+
 The implementation trains PyTorch towers and evaluates their rankings on the
 fixed **2020 development-validation** cohort. It uses no new test scores.
 The [executed experiment](../experiments/two_tower/README.md) records actual

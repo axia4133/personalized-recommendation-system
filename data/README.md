@@ -134,5 +134,14 @@ Milestone 7 uses additional read-only SQL entity exports from the existing
 pre-2019/pre-2020 snapshots for training and development validation. It creates
 no database relations. Tower weights/scalers/ID maps and per-user metrics stay
 under ignored `artifacts/two_tower/`; aggregate reports live in
-`experiments/two_tower/`. The separately reserved 2022 holdout is not built or
-scored, and the already observed 2021 test is not rescored.
+`experiments/two_tower/`. At that milestone's close, the separately reserved
+2022 holdout had not been built/scored and the observed 2021 test was not rescored.
+
+Milestone 8 subsequently consumed that reservation once after freezing selection.
+`features_20220101` now contains 30,293,045 pre-2022 history rows; the separate
+`datasets_confirmatory_2022` retains all 913,105 2022 rating events and their
+eligibility/status facts. The ranking cohort contains 5,576 users and 105,760
+positive labels. Raw/clean data and earlier snapshots/datasets are unchanged.
+This is an additional temporal benchmark, not a revised source dataset or a
+claim that every observed positive is covered. See [the actual coverage](../experiments/research/README.md).
+Research weights/predictions remain ignored under `artifacts/research/`.

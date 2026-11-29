@@ -1,0 +1,123 @@
+{
+  "schema": "datasets_confirmatory_2022",
+  "configuration": {
+    "split": "confirmatory_2022",
+    "feature_schema": "features_20220101",
+    "cutoff": 1640995200,
+    "label_end": 1672531200,
+    "positive_threshold": 4.0,
+    "minimum_history": 5
+  },
+  "sql_sha256": {
+    "001_tables.sql": "8a866ceb4cb45ed7fc0750962d674f4e2af03bb672861c9ebb46c9a6a5fdb8f6",
+    "002_catalog.sql": "f216e90a808f80f7716a81fe83f3150ac8031698c900620b983ac65f89563d8f",
+    "003_label_events.sql": "c16f0fb55f43f7742a29339f8f49550cec13cc4380e0890022a97ed632a58284",
+    "004_derived.sql": "52c9a60b83007ceece9f730687321ccfee7e02b17182698dad051e84d343903a",
+    "005_summary.sql": "5e7720c8ba16e52e882d603598236e96e97a35f37f97ce039e910d0ab89bc88c",
+    "006_integrity.sql": "cedc68bec80262b4214b339ae63391262d78deb561fc4ae20355f4b91159ac45"
+  },
+  "feature_snapshot": {
+    "context": {
+      "singleton": true,
+      "cutoff_utc": "2022-01-01T00:00:00+00:00",
+      "cutoff_epoch": 1640995200,
+      "history_rows": 30293045,
+      "source_database": "movielens_full",
+      "movie_prior_count": 20,
+      "genre_prior_weight": 5,
+      "global_mean_rating": 3.5408601380283824,
+      "recent_start_epoch": 1633219200,
+      "recent_window_days": 90,
+      "source_rating_rows": 32000204,
+      "genre_metadata_policy": "static_unversioned_assumption",
+      "max_history_timestamp": 1640995194,
+      "min_history_timestamp": 789652004
+    },
+    "max_history_timestamp": 1640995194,
+    "relation_oids": {
+      "snapshot_context": 80256,
+      "history_ratings": 80229,
+      "user_features": 80242,
+      "movie_features": 80245
+    }
+  },
+  "validations": {
+    "invalid_labels": 0,
+    "invalid_catalog": 0,
+    "truth_difference": 0,
+    "ranking_difference": 0,
+    "future_history_rows": 0,
+    "future_user_features": 0,
+    "missing_primary_keys": 0,
+    "duplicate_label_pairs": 0,
+    "duplicate_truth_pairs": 0,
+    "future_movie_features": 0,
+    "invalid_history_users": 0,
+    "invalid_label_sources": 0,
+    "duplicate_history_pairs": 0,
+    "duplicate_ranking_users": 0,
+    "invalid_ranking_history": 0,
+    "invalid_truth_candidates": 0,
+    "source_count_mismatch": 0,
+    "history_count_mismatch": 0,
+    "window_count_mismatch": 0,
+    "window_user_mismatch": 0,
+    "window_positive_mismatch": 0,
+    "status_count_mismatch": 0,
+    "source_timeline_mismatch": 0,
+    "cohort_count_mismatch": 0,
+    "warm_cohort_mismatch": 0,
+    "eligible_status_mismatch": 0
+  },
+  "counts": {
+    "window_users": 9862,
+    "catalog_items": 73483,
+    "ranking_users": 5576,
+    "status_counts": {
+      "cold_user": 310703,
+      "sparse_user": 1146,
+      "no_item_history": 9510,
+      "eligible_positive": 105760,
+      "below_positive_threshold": 485986
+    },
+    "window_ratings": 913105,
+    "source_timeline": {
+      "total": 32000204,
+      "at_cutoff": 0,
+      "at_label_end": 0,
+      "label_window": 913105,
+      "before_cutoff": 30293045,
+      "label_window_users": 9862,
+      "at_or_after_label_end": 794054,
+      "label_window_positives": 427119
+    },
+    "window_cold_users": 3911,
+    "window_warm_users": 5921,
+    "window_sparse_users": 30,
+    "all_warm_history_users": 193570,
+    "eligible_positive_labels": 105760,
+    "observed_positive_labels": 427119,
+    "window_users_with_observed_positive": 9604,
+    "window_warm_users_without_eligible_positive": 345
+  },
+  "coverage": {
+    "retained_positive_fraction": 0.24761249206895503,
+    "retained_window_user_fraction": 0.5654025552626242,
+    "retained_warm_window_user_fraction": 0.9417328154028036,
+    "retained_all_warm_history_user_fraction": 0.028806116650307384
+  },
+  "relation_oids": {
+    "partition_metadata": 80300,
+    "candidate_catalog": 80314,
+    "label_events": 80330,
+    "positive_truth": 80351,
+    "ranking_users": 80358,
+    "historical_pairs": 80343,
+    "history_user_counts": 80347
+  },
+  "execution_settings": {
+    "work_mem": "64MB",
+    "max_parallel_workers_per_gather": "0"
+  },
+  "source_snapshot_utc": "2026-11-29 01:59:52.774427+00"
+}

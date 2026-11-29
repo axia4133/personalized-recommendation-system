@@ -39,7 +39,12 @@ flowchart TD
     V --> AD[Two PyTorch towers with train-only preprocessing and ID backoff]
     AC --> AD
     AD --> AE[Six development-validation checkpoints and selected model]
-    AE -.-> AF[Reserved 2022 confirmatory holdout: not built or scored]
+    AE -.-> AF[2022 holdout reservation at M7 close]
+    AE --> AG[23 validation fits: paired ablations and one-factor sweeps]
+    AG --> AH[Frozen seed42 selection, recipes, source and weight hashes]
+    AH --> AI[Global single-access record before pre-2022 feature build]
+    AI --> AJ[Isolated 2022 cohort, four fixed models, exact scoring]
+    AJ --> AK[Primary paired interval and secondary segment/failure reports]
 ```
 
 The two databases share one Docker PostgreSQL service and persistent named
@@ -84,7 +89,17 @@ movie representations cached before exact batched scoring. Genres carry an
 explicit static unversioned metadata assumption. Train-only preprocessing and
 zero ID embeddings support feature-based inference for unfitted IDs without
 changing the common cohort. The observed 2021 test is not rescored; calendar
-2022 is reserved and remains unbuilt/unscored pending later frozen experiments.
+2022 was reserved at M7's close. M8 subsequently built/scored it once after
+freezing a validation-only selection; the earlier reservation/report is historical.
+
+M8 adds one new SQL feature snapshot and one isolated confirmatory schema.
+The feature-only selected tower has ID embeddings fixed at zero and uses its
+historical numerical/genre inputs. Three-seed retrained removals and fixed sweeps
+precede the selection freeze. The global access record prevents repeated fresh
+test claims under new run names. All four confirmatory models keep learned
+weights/preprocessing frozen and share the same candidates/truth. Paired
+uncertainty and segment/exposure failures are reported with explicit denominators.
+The 2022 window is now consumed; M9 packages the frozen recipe without retuning.
 
 An API and ANN retrieval remain planned. Offline results do not establish online
 impact or production-scale serving.

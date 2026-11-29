@@ -163,3 +163,29 @@ and time. Actual source/cohort coverage and all table grains are documented in
 `docs/temporal_datasets.md`; the statistical contract is in
 `docs/problem_formulation.md`. Model-specific learned vocabularies are not
 fitted from held-out IDs, and ranking metrics remain Milestone 6 work.
+
+## Milestone 8 confirmatory schema
+
+`features_20220101` is an additional immutable pre-2022 feature snapshot with the
+same grains/contracts as earlier feature schemas. It contains 30,293,045 history
+ratings; no existing feature table is overwritten.
+
+`datasets_confirmatory_2022` contains only the reserved 2022 evaluation data:
+
+- `partition_metadata`: one row for `confirmatory_2022`, with exact cutoff/end,
+  feature binding, relevance threshold, and minimum historical count.
+- `candidate_catalog`: `(split, movie_id)` primary key and unique movie index,
+  using all 73,483 historically observed movies and their prior rating counts.
+- `label_events`: `(split, user_id, movie_id)` primary key, retaining all 913,105
+  window events plus positivity/history/catalog/seen facts and disjoint statuses.
+- `positive_truth`: eligible positive rows at the same pair grain.
+- `ranking_users`: `(split, user_id)` primary key, with positive/history/candidate
+  counts for all 5,576 users with at least one eligible positive.
+- `historical_pairs` and `history_user_counts`: views into the frozen pre-2022
+  history and user counts, tagged with the confirmatory split.
+
+SQL under `sql/holdout/` builds and validates these tables atomically, after the
+external selection/access guard. There is no training-example table or sampler
+in this schema. Frozen models share it without modifying outcomes or candidates.
+Source/coverage/exclusion counts and all integrity checks are preserved in the
+[holdout audit](../experiments/research/2026-11-28-v1/holdout_dataset.json).

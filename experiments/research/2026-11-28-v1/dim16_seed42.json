@@ -1,0 +1,51 @@
+{
+  "model_id": "dim16_seed42",
+  "specification": {
+    "family": "two_tower",
+    "model_id": "dim16_seed42",
+    "recipe_id": "dim16",
+    "seed": 42,
+    "ablation": "full",
+    "kind": "sweep",
+    "dimensions": 16,
+    "overrides": {
+      "dimensions": 16
+    }
+  },
+  "split": "validation",
+  "metrics": {
+    "10": {
+      "recall": 0.11688754298618305,
+      "precision": 0.1392407277816655,
+      "ndcg": 0.18311960969829605,
+      "hit_rate": 0.6378586424072779
+    },
+    "20": {
+      "recall": 0.151917103637909,
+      "precision": 0.10216934919524143,
+      "ndcg": 0.1746355946023527,
+      "hit_rate": 0.700664800559832
+    }
+  },
+  "users": 5716,
+  "positive_labels": 137217,
+  "catalog_movies": 59952,
+  "exhaustive_candidates": 339752118,
+  "input_sha256": "562ab3925a462cf4e5955735e2040747062886ea3dcbb1ea601cd8e494bf0fe2",
+  "truth_sha256": "ec9788c013a1740590656ceade79f72b3f4dad73d33d8359993d0a570210359d",
+  "seconds": 2.8710665830003563,
+  "unknown_user_ids": 2713,
+  "unknown_item_ids": 7375,
+  "recipe_id": "dim16",
+  "seed": 42,
+  "ablation": "full",
+  "kind": "sweep",
+  "training_losses": [
+    {
+      "epoch": 1,
+      "contrast_bce": 0.2792913645505905,
+      "maximum_preclip_gradient_norm": 0.19787979125976562
+    }
+  ],
+  "checkpoint_sha256": "adc674b9302b55418e3a3d3dc6cc65077a6e0417bc0fc9f7e1116e53af948c5e"
+}

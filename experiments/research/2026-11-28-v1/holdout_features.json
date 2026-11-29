@@ -1,0 +1,124 @@
+{
+  "configuration": {
+    "snapshot_schema": "features_20220101",
+    "cutoff_utc": "2022-01-01T00:00:00+00:00",
+    "recent_window_days": 90,
+    "movie_prior_count": 20.0,
+    "genre_prior_weight": 5.0,
+    "genre_metadata_policy": "static_unversioned_assumption",
+    "example_users": 1,
+    "example_movies": 1,
+    "work_mem_mb": 64,
+    "parallel_workers_per_gather": 0,
+    "inspect_query_plans": false,
+    "purpose": "Frozen confirmatory 2022 historical inference inputs; no fitting or target access"
+  },
+  "snapshot": {
+    "schema": "features_20220101",
+    "stages": [
+      {
+        "sql_file": "001_history.sql",
+        "seconds": 22.663310374991852
+      },
+      {
+        "sql_file": "002_history_indexes.sql",
+        "seconds": 16.190826292004203
+      },
+      {
+        "sql_file": "003_movie_genres.sql",
+        "seconds": 2.6679419169959147
+      },
+      {
+        "sql_file": "004_user_features.sql",
+        "seconds": 19.557782332994975
+      },
+      {
+        "sql_file": "005_movie_features.sql",
+        "seconds": 8.180470749997767
+      },
+      {
+        "sql_file": "006_user_genre_features.sql",
+        "seconds": 58.97821912499785
+      },
+      {
+        "sql_file": "007_user_history_features.sql",
+        "seconds": 11.357104541995795
+      },
+      {
+        "sql_file": "008_snapshot_context.sql",
+        "seconds": 11.300481208003475
+      },
+      {
+        "sql_file": "009_feature_indexes.sql",
+        "seconds": 1.2838930419966346
+      }
+    ],
+    "query_plans": {},
+    "sql_sha256": {
+      "001_history.sql": "74a41affb16d1a20d1c03532cfcbceabdb9c275e376d90785206be3c7780ea16",
+      "002_history_indexes.sql": "01ac4c788d15c2fa203982c109e44e3dde9dcaa124f0094e15cec296fdf02d7d",
+      "003_movie_genres.sql": "be15d906c7993e0ee9983bd5eaf5c30ae0c584bc94426b1cc0ef3cdf04e6c581",
+      "004_user_features.sql": "e6913c0637b6113583b737c721db11d9e883a232e7d34644c87ae91444263230",
+      "005_movie_features.sql": "2cba09eaa732fe948de66eb07cc66f3426dee69876ddeae391325286fbcf9cc5",
+      "006_user_genre_features.sql": "5158b35425bea30e6ff4f84bead13d0700f1536cd08a8eac594e682873e569c1",
+      "007_user_history_features.sql": "4d04b111d13a4b75bac0b30c3c830555749b5789e1c2265c1be28dbb8c6c36d0",
+      "008_snapshot_context.sql": "3929cec334e209355fd3796883071ddf617225ce6a560ac2738b0b2d68c638e2",
+      "009_feature_indexes.sql": "fae705b16c3340db8d6f843379f0f1b5b0bf5135ad8e497b0b0f13a1fd88fa89",
+      "010_user_item_features.sql": "a7413bb96bad411b4aecc9ae4fe35e436bf28514beb2115de1d2a2a64ef64f33",
+      "011_validate_snapshot.sql": "2328844d306e68be6d020d6fca6e65e4a1ce4ab2ecbeb8f295802dd40a05f798"
+    },
+    "execution_settings": {
+      "work_mem": "64MB",
+      "max_parallel_workers_per_gather": "0",
+      "max_parallel_maintenance_workers": "2"
+    },
+    "source_snapshot_utc": "2026-11-29 01:57:05.511977+00",
+    "validation": {
+      "users": 193618,
+      "movies": 73483,
+      "history_rows": 30293045,
+      "user_genre_rows": 3168592,
+      "movie_genre_rows": 124996,
+      "invalid_user_rows": 0,
+      "user_history_rows": 193618,
+      "invalid_genre_rows": 0,
+      "invalid_movie_rows": 0,
+      "future_history_rows": 0,
+      "single_rating_users": 16,
+      "popularity_share_sum": 0.9999999999999963,
+      "invalid_affinity_rows": 0,
+      "max_history_timestamp": 1640995194,
+      "ratings_summed_over_users": 30293045,
+      "source_rows_before_cutoff": 30293045,
+      "ratings_summed_over_movies": 30293045,
+      "users_without_known_genres": 1,
+      "genre_weight_mismatch_users": 0,
+      "movies_without_known_genres": 5855
+    },
+    "example_pairs": {
+      "rows": 1,
+      "previously_rated": 0,
+      "eligible_under_observed_catalog_policy": 1,
+      "labels_created": false
+    },
+    "context": {
+      "history_rows": 30293045,
+      "global_mean_rating": 3.5408601380283824,
+      "source_rating_rows": 32000204,
+      "genre_metadata_policy": "static_unversioned_assumption",
+      "max_history_timestamp": 1640995194,
+      "min_history_timestamp": 789652004
+    },
+    "table_bytes": {
+      "history_ratings": 3490013184,
+      "movie_genres": 10240000,
+      "user_features": 33734656,
+      "movie_features": 14245888,
+      "user_genre_features": 415563776,
+      "user_history_features": 18006016,
+      "snapshot_context": 32768,
+      "example_user_item_features": 24576
+    },
+    "total_table_bytes": 3981860864
+  }
+}
