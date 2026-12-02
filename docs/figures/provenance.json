@@ -1,0 +1,13 @@
+{
+  "source": "experiments/research/2026-11-28-v1/comparison.csv",
+  "source_sha256": "e2bf9a4aed1783fe00612ce5297e12a74c5a6ab493daf587635880351a571adf",
+  "matplotlib": "3.11.2",
+  "numpy": "2.5.5",
+  "figures_sha256": {
+    "ablations.png": "00e1194394d3e9e6e7eb4108975e4d8da726bc71c27ffb855a6685a993c7785e",
+    "ablations.svg": "87ca22ef0589926d1f6668eb41d2ea69ee084d8681d8aba5f1ed366dc585a11c",
+    "confirmation.png": "a7570442383a9ae1c65169db576bd82a9eb59680cdf66207b36f9d0b225c27c9",
+    "confirmation.svg": "616317ba662f719f76d24d28776b061293973a89b8010f0fddc90564638880fe"
+  },
+  "scope": "Plots of archived aggregate results only; no fitting, labels, or new quality evaluation"
+}

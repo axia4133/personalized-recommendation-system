@@ -1,0 +1,126 @@
+{
+  "review_date_local": "2026-12-02",
+  "timezone": "America/Los_Angeles",
+  "started_at_utc": "2026-12-02T22:45:14.071073+00:00",
+  "scope": "Read-only source/database/artifact and real API verification; no retraining, retuning, or recommendation-quality evaluation",
+  "source_files": {
+    "movies": {
+      "sha256": "b37ca1abc7798de741138ed252b62f69f7e37c84b8a8fab1b82d409b4c6c5cc2",
+      "matches_archived_source": true
+    },
+    "ratings": {
+      "sha256": "91159850e41ee59c86231165a688709647e2726cab2e7ba9faf04001bd5261ee",
+      "matches_archived_source": true
+    },
+    "tags": {
+      "sha256": "c52e458a89b9deee410f50813e7a64491fbe92a6f07b5c4b58e64c0b3cc95b89",
+      "matches_archived_source": true
+    },
+    "links": {
+      "sha256": "ef17da7710be76f7d510d5768d1b61826e3af4bf57812b9ca377e4c912123b22",
+      "matches_archived_source": true
+    }
+  },
+  "database_value_validation": {
+    "movies": {
+      "rows": 87585,
+      "values_sha256": "219f5463ad87ad265d14d0d0c9e691a64b8cbeccab11ef8b98b53a0c26937187",
+      "validation_seconds": 0.13523791699844878,
+      "matches_source": true
+    },
+    "ratings": {
+      "rows": 32000204,
+      "values_sha256": "fffe211a685f0f2882ee5190fb7a0a928364bd0a87ab9c36167605a9c6cdae55",
+      "validation_seconds": 44.9027957090002,
+      "matches_source": true
+    },
+    "tags": {
+      "rows": 2000072,
+      "values_sha256": "d471f9c8537d763ad4dec4869b9608d356a4df5f8c50034866b460746fec949e",
+      "validation_seconds": 2.8852941670047585,
+      "matches_source": true
+    },
+    "links": {
+      "rows": 87585,
+      "values_sha256": "c4a6c0ad26c19ce8c469dfec5e63e3ca091f1649291e0787fb918a7fd9dcb7cb",
+      "validation_seconds": 0.09463429200695828,
+      "matches_source": true
+    }
+  },
+  "database_summary": {
+    "tags": {
+      "rows": 2000072,
+      "users": 15848,
+      "null_tags": 0
+    },
+    "links": {
+      "rows": 87585,
+      "null_imdb_ids": 0,
+      "null_tmdb_ids": 124,
+      "imdb_ids_with_leading_zero": 46596
+    },
+    "movies": {
+      "rows": 87585
+    },
+    "ratings": {
+      "rows": 32000204,
+      "users": 200948
+    }
+  },
+  "raw_constraints_match_archive_and_validated": true,
+  "historical_snapshot": {
+    "history_rows": 30293045,
+    "maximum_event_timestamp": 1640995194,
+    "cutoff_epoch": 1640995200
+  },
+  "api_health": {
+    "status": "ok",
+    "model_version": "no_ids_seed42",
+    "as_of_utc": "2022-01-01T00:00:00+00:00",
+    "catalog_movies": 73483,
+    "supported_users": 193570,
+    "retrieval": "exact"
+  },
+  "api_verification": {
+    "sampled_historical_users": 20,
+    "ks": [
+      1,
+      10,
+      100
+    ],
+    "responses_matching_full_sort_ids_titles_scores": 60,
+    "sampled_complete_seen_histories_match_postgresql": 20,
+    "error_contract_checks": 5,
+    "docs_and_openapi_available": true
+  },
+  "bundle_and_frozen_checkpoint_integrity": "passed",
+  "status": "passed",
+  "completed_at_utc": "2026-12-02T22:46:05.681664+00:00",
+  "tests": {
+    "command": "RECSYS_TEST_DATABASE=1 RECSYS_TEST_HTTP=1 .venv/bin/python -m pytest -q",
+    "passed": 594,
+    "failed": 0,
+    "seconds": 17.03,
+    "warnings": 1,
+    "warning_summary": "Upstream Starlette TestClient httpx deprecation"
+  },
+  "container_runtime": {
+    "runtime_sha256": {
+      "api.py": "3992719ababcf919b3bc25b4f9ac1ec8b6f090ffdf4b754652106ed13079e9e3",
+      "bundle.py": "0ab2b591db413ccb490972b2258b75af558ae0113b77bd60547267570229ec18",
+      "retrieval.py": "0c2a2235ba6c19b9a0669bf4df95a06790f8e0292369df09b072075bb0aa75d5"
+    },
+    "runtime_lock_sha256": "fdb104ea8f4cfb4525f8b1c2fbafa22fd2a1062e6ffe0707ef096c75c15b2219",
+    "uid": 10001
+  },
+  "frozen_model_and_export_code_hashes_match": true,
+  "dependency_check": "No broken requirements found",
+  "documentation_check": "70 local links/anchors, 16 table values, source/evidence/figure hashes passed",
+  "limitations": [
+    "Fixed pre-2022 historical snapshot; no dynamic histories or new-user onboarding",
+    "No online or production-load validation",
+    "Fresh-clone selected-model replay is not turnkey; ignored weights/bundle must be restored and archival lineage respected",
+    "Quality remains conditional on the recorded warm-history cohort; long-tail and sparse-user failures remain",
+    "This review verifies observed behavior and evidence; it is not a guarantee that no latent bugs exist"
+  ]
+}

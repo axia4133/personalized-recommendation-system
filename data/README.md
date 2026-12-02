@@ -145,3 +145,17 @@ positive labels. Raw/clean data and earlier snapshots/datasets are unchanged.
 This is an additional temporal benchmark, not a revised source dataset or a
 claim that every observed positive is covered. See [the actual coverage](../experiments/research/README.md).
 Research weights/predictions remain ignored under `artifacts/research/`.
+
+
+## Frozen inference artifacts
+
+Milestone 9 exports historical user/movie vectors and complete seen histories
+into ignored `artifacts/serving/pre20220101-v1/`. It reads the pre-2022 snapshot
+and source display titles without constructing features from future outcomes.
+The API needs this immutable bundle, not a database connection. It supports
+193,570 eligible historical users over 73,483 movies as of 2022-01-01 UTC.
+
+Datasets, weights, and bundles are local-only: Git push does not back them up.
+See [artifact restoration and reproduction limits](../docs/reproduction.md#the-consumed-study-boundary-and-artifact-restoration).
+Milestone 10 adds documentation/plots only; no source records, model recipes,
+SQL snapshots, labels, or experimental results are changed.

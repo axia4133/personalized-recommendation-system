@@ -210,5 +210,6 @@ and the README/architecture/runbook documentation. Existing training and
 consumed holdout protocols are unchanged. No new recommendation-quality result
 is claimed. See [executed checks and limitations](../experiments/serving/README.md).
 
-The next milestone is final documentation and portfolio presentation. Suggested
-commit after review: `feat(serving): package frozen recommender and local API`.
+This increment was committed as `5163bcf`. Milestone 10 now provides the final
+[reproduction guide](reproduction.md), [results summary](results.md), and
+[portfolio notes](portfolio.md); the recorded serving evidence remains unchanged.
